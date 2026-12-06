@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FI Labs — AI you can verify</title>
 <meta name="description" content="FI Labs is a technology company for AI strategy, consulting and custom AI software development.">
-<link rel="alternate" hreflang="ko" href="../">
+<link rel="alternate" hreflang="ko" href="../index.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
@@ -15,60 +15,64 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="wrap">
-<a class="brand" href="../en/"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg><span>FI Labs</span></a>
+<a class="brand" href="../en/index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg><span>FI Labs</span></a>
+<a class="lang lang-m" href="../index.html" hreflang="ko" lang="ko">한국어</a>
 <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav class="nav" id="nav" aria-label="Main"><a href="../en/services/">Services</a><a href="../en/research/">Research</a><a href="../en/about/">About</a><a href="../en/insights/">Insights</a><a href="../en/contact/">Contact</a><a class="lang" href="../" hreflang="ko">한국어</a></nav>
+<nav class="nav" id="nav" aria-label="Main"><a href="../en/index.html" aria-current="page">Home</a><a href="../en/services/index.html">Services</a><a href="../en/research/index.html">Research</a><a href="../en/about/index.html">About</a><a href="../en/insights/index.html">Insights</a><a href="../en/contact/index.html">Contact</a><a class="lang" href="../index.html" hreflang="ko" lang="ko">한국어</a></nav>
 </div></header>
 <main id="main">
 
 <section class="hero band dark" aria-labelledby="h1">
 <div class="wrap">
 <div class="txt">
-<p class="kicker">Future Intelligence Lab</p>
-<h1 id="h1">We build AI that shows its evidence, and put it to work.</h1>
-<p class="lead">We plan AI adoption and design and build custom software and automation ourselves, so you can check what was tested and why each decision was made.</p>
-<div class="svc-line"><span>AI Strategy</span><span>Consulting</span><span>Software Development</span></div>
-<div class="btns"><a class="btn pri" href="../en/contact/">Start a project</a><a class="btn sec" href="../en/research/">See the research</a></div>
+<p class="kicker">FI Labs · Future Intelligence Lab</p>
+<h1 id="h1">Verifiable AI, built to run in your business.</h1>
+<p class="lead">We help companies plan AI adoption and build the software and automation that runs it, with a clear record of what was tested and why.</p>
+<div class="btns"><a class="btn pri" href="../en/contact/index.html">Start a project</a><a class="btn sec" href="../en/research/index.html">See the research</a></div>
 </div>
-<div class="orbit" role="img" aria-label="Eight latent trajectories learned from pendulum data. Horizontal axis q, vertical axis p′."><canvas id="orbit"></canvas></div>
-<figure class="eq" style="margin:0">
-<div class="lib"><span>Candidate terms</span><span class="chip">1</span><span class="chip on">p′</span><span class="chip on">sin q</span></div>
-<div class="math" aria-label="dq/dτ = 1.002 p′, dp′/dτ = −1.000 sin q"><i>dq</i>/<i>dτ</i> = <span class="coef">1.002</span> <i>p′</i><br><i>dp′</i>/<i>dτ</i> = <span class="coef">−1.000</span> sin <i>q</i></div>
-<figcaption class="note">The equations found from these trajectories. Two terms survive, and each coefficient can be checked against known physics. Test R² 0.998.</figcaption>
-<p class="src">PoP-AI Lab · Yonsei AI Showcase 2026 research · pendulum test data</p>
+<div class="orbit" role="img" aria-label="Eight pendulum-simulation test trajectories from showcase research. Horizontal axis angle q, vertical axis p′."><p class="tag">Showcase research · 8 pendulum test trajectories</p><canvas id="orbit"></canvas></div>
+<figure class="eq">
+<table class="terms"><caption class="skip">Coefficient per candidate term</caption>
+<thead><tr><th scope="col">Candidate term</th><th scope="col"><span class="m"><i>dq</i>/<i>dτ</i></span></th><th scope="col"><span class="m"><i>dp′</i>/<i>dτ</i></span></th></tr></thead>
+<tbody>
+<tr><td><span class="m">1</span></td><td class="off">6.2×10⁻⁶</td><td class="off">−3.8×10⁻⁵</td></tr>
+<tr><td><span class="m"><i>p′</i></span></td><td class="keep">1.002</td><td class="off">−9.1×10⁻⁵</td></tr>
+<tr><td><span class="m">sin <i>q</i></span></td><td class="off">1.4×10⁻⁴</td><td class="keep">−1.000</td></tr>
+</tbody></table>
+<p class="res" aria-label="dq/dτ = 1.002 p′, dp′/dτ = −1.000 sin q"><span><i>dq</i>/<i>dτ</i> = <b>1.002</b> <i>p′</i></span><span><i>dp′</i>/<i>dτ</i> = <b>−1.000</b> sin <i>q</i></span></p>
+<figcaption>SINDy dropped the near-zero coefficients and kept two terms, each directly comparable with the known pendulum law. Test R² 0.998.<span>PoP-AI Lab · Yonsei AI Showcase 2026 entry</span></figcaption>
 </figure>
 </div>
 </section>
 
 <section class="band white" aria-labelledby="s-svc"><div class="wrap">
-<div class="sec-head"><h2 id="s-svc">What you can bring us</h2><p class="lead">We do not stop at a strategy deck. The same team sets the criteria, builds the prototype and puts it into daily work.</p></div>
-<div class="svc"><article><p class="en">AI Strategy</p><h3>AI adoption strategy</h3><p>Decide which work AI should touch, and how success will be measured.</p><ul><li><b>You get</b> · priorities and decision criteria per workflow</li><li><b>You get</b> · a staged execution plan</li></ul></article><article><p class="en">Consulting</p><h3>Commercialisation & transformation</h3><p>Digital transformation, commercialisation and project management, in the language of your floor.</p><ul><li><b>You get</b> · diagnosis and problem definition</li><li><b>You get</b> · a project operating model and checkpoints</li></ul></article><article><p class="en">Software Development</p><h3>Custom AI software</h3><p>Design and build AI software and automation that fit your work, across fields including fashion.</p><ul><li><b>You get</b> · a working prototype with test records</li><li><b>You get</b> · software ready to deploy and run</li></ul></article></div>
-<div class="btns"><a class="btn sec" href="../en/services/">Service details</a></div>
+<div class="sec-head"><h2 id="s-svc">What we deliver</h2><p class="lead">We do not stop at a strategy deck. The criteria, the prototype and the rollout into daily work all happen in one place.</p></div>
+<div class="svc"><article><p class="en">AI Strategy</p><h3>AI adoption strategy</h3><p>Decide which work AI should touch, and how success will be measured.</p><ul><li><b>You get</b> · priorities and decision criteria per workflow</li><li><b>You get</b> · a staged execution plan</li></ul></article><article><p class="en">Consulting</p><h3>Commercialization & transformation</h3><p>Digital transformation, technology commercialization and project management, grounded in day-to-day operations.</p><ul><li><b>You get</b> · diagnosis and problem definition</li><li><b>You get</b> · a project operating model and checkpoints</li></ul></article><article><p class="en">Software Development</p><h3>Custom AI software</h3><p>Design and build AI software and automation that fit how you work, in fields including fashion.</p><ul><li><b>You get</b> · a working prototype with test records</li><li><b>You get</b> · software ready to deploy and run</li></ul></article></div>
+<div class="btns"><a class="btn sec" href="../en/services/index.html">Service details</a></div>
 </div></section>
 
 <section class="band dark" aria-labelledby="s-how"><div class="wrap">
-<div class="sec-head"><h2 id="s-how">How we work</h2><p class="lead">Every step leaves you with something concrete. Whether to go further is decided together, looking at it.</p></div>
-<ol class="route" style="list-style:none;padding:0;margin:0"><li class="stop"><h3>Diagnose</h3><p>Look at the workflow and data together, and separate where AI fits from where it does not.</p><p class="out">Output · diagnosis memo and candidate problems</p></li><li class="stop"><h3>Set criteria</h3><p>Before testing, agree what success looks like and when to stop.</p><p class="out">Output · success and stop criteria</p></li><li class="stop"><h3>Prototype</h3><p>Build the smallest version, test it on your real material and show the results as they are.</p><p class="out">Output · prototype and test record</p></li><li class="stop"><h3>Build & run</h3><p>Put only what passed into daily work, and hand it over so it can be improved in use.</p><p class="out">Output · deployed software and run book</p></li></ol>
+<div class="sec-head"><h2 id="s-how">How we work</h2><p class="lead">Each stage delivers a concrete artifact, and we decide together whether to proceed based on the evidence.</p></div>
+<ol class="route" style="list-style:none;padding:0;margin:0"><li class="stop"><h3>Diagnose</h3><p>Look at the workflow and data together, and separate where AI fits from where it does not.</p><p class="out">Output · diagnosis memo and candidate problems</p></li><li class="stop"><h3>Set criteria</h3><p>Before testing, agree what success looks like and when to stop.</p><p class="out">Output · success and stop criteria</p></li><li class="stop"><h3>Prototype</h3><p>Build the smallest version, test it on your real data and show the results as they are.</p><p class="out">Output · prototype and test record</p></li><li class="stop"><h3>Build & run</h3><p>Put only what passed into daily work, and hand it over so it can be improved in use.</p><p class="out">Output · deployed software and run book</p></li></ol>
 </div></section>
 
 <section class="band" aria-labelledby="s-res"><div class="wrap split">
 <div>
 <p class="kicker">Research</p>
 <h2 id="s-res">Can you trust a model when data is scarce?</h2>
-<p class="lead" style="margin-top:18px">PoP-AI Lab studies how to identify the equations of physical systems from limited data. Instead of a black-box answer it returns equations whose terms and coefficients can be checked, and it looks in advance at where identification breaks down when data is short.</p>
-<div class="btns"><a class="btn pri" href="../en/research/">Read the research</a></div>
+<p class="lead" style="margin-top:18px">PoP-AI Lab studies how to identify the equations of physical systems from limited data. Instead of a black-box answer it returns equations whose terms and coefficients can be checked, and it examines in advance where identification breaks down under data scarcity.</p>
+<div class="btns"><a class="btn pri" href="../en/research/index.html">Read the research</a></div>
 </div>
-<div><div class="scroll"><table class="tbl"><thead><tr><th scope="col">System</th><th scope="col">Type</th><th scope="col">Random augmentation improved</th><th scope="col">κ</th></tr></thead><tbody><tr><td data-l="System"><b>Cart-Pole</b></td><td data-l="Type">simulation</td><td data-l="Random augmentation improved" class="num"><span class="dots" aria-hidden="true">●●●●●●●<span class="off">●●●</span></span> 7/10</td><td data-l="κ" class="num">25</td></tr><tr><td data-l="System"><b>Lorenz-63</b></td><td data-l="Type">chaotic simulation</td><td data-l="Random augmentation improved" class="num"><span class="dots" aria-hidden="true">●●●●●●●●●●<span class="off"></span></span> 10/10</td><td data-l="κ" class="num">82</td></tr><tr><td data-l="System"><b>Silverbox</b></td><td data-l="Type">measured circuit</td><td data-l="Random augmentation improved" class="num"><span class="dots" aria-hidden="true">●●●●●●●●●●<span class="off"></span></span> 10/10</td><td data-l="κ" class="num">3.8</td></tr><tr><td data-l="System"><b>AEK model</b></td><td data-l="Type">simulation (model only)</td><td data-l="Random augmentation improved" class="num"><span class="dots" aria-hidden="true">●●<span class="off">●●●●●●●●</span></span> 2/10</td><td data-l="κ" class="num warn">4.5 × 10⁴</td></tr></tbody></table></div><p class="fig-cap">Out of ten random augmentations from the same pool, how many improved identification, with the condition number κ. No augmentation method worked for every system.</p></div>
+<div><div class="scroll"><table class="tbl"><thead><tr><th scope="col">System</th><th scope="col">Type</th><th scope="col" class="num">Random selection, positive score</th><th scope="col" class="num">Condition no. κ</th></tr></thead><tbody><tr><td data-l="System"><b>Cart-Pole</b></td><td data-l="Type">simulation</td><td data-l="Random selection, positive score" class="num"><span class="dots" aria-hidden="true">●●●●●●●<span class="off">●●●</span></span> 7/10</td><td data-l="Condition no. κ" class="num">25</td></tr><tr><td data-l="System"><b>Lorenz-63</b></td><td data-l="Type">chaotic simulation</td><td data-l="Random selection, positive score" class="num"><span class="dots" aria-hidden="true">●●●●●●●●●●<span class="off"></span></span> 10/10</td><td data-l="Condition no. κ" class="num">82</td></tr><tr><td data-l="System"><b>Silverbox</b></td><td data-l="Type">measured circuit</td><td data-l="Random selection, positive score" class="num"><span class="dots" aria-hidden="true">●●●●●●●●●●<span class="off"></span></span> 10/10</td><td data-l="Condition no. κ" class="num">3.8</td></tr><tr><td data-l="System"><b>AEK model</b></td><td data-l="Type">simulation (model only)</td><td data-l="Random selection, positive score" class="num"><span class="dots" aria-hidden="true">●●<span class="off">●●●●●●●●</span></span> 2/10</td><td data-l="Condition no. κ" class="num warn">4.5 × 10⁴</td></tr></tbody></table></div><p class="fig-cap">Of ten random-selection augmentations, how many gave a positive study score (S_aligned), with the condition number κ. Within each system both selection methods used the same pool and selection size; no method was consistently better across the four systems.</p></div>
 </div></section>
 
 <section class="band white" aria-labelledby="s-lead"><div class="wrap person">
-<div class="monogram"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="#FFFFFF"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="#FFFFFF"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg></div>
+<div class="who"><p class="kicker">Lab Director</p>
+<h2 id="s-lead">Jaehyun Lee</h2><p>이재현 · 연구소장</p></div>
 <div>
-<p class="kicker">Lab Director</p>
-<h2 id="s-lead">Jaehyun Lee</h2>
-<p class="lead" style="margin-top:16px">Speaks both AI research and management. Researches how to check what a model bases its answers on, and uses that standard to design and build AI adoption for companies.</p>
+<p class="lead">Studies how to verify what AI models base their answers on, and applies that standard to AI adoption design and software delivery from a management perspective.</p>
 <ul class="creds"><li><span>Degree</span><span>Ph.D. in Engineering</span></li><li><span>Research</span><span>Graduate School of Artificial Intelligence, Yonsei University</span></li><li><span>Management</span><span>KAIST Professional MBA</span></li></ul>
-<div class="btns"><a class="btn sec" href="../en/about/">About the lab</a></div>
+<div class="btns"><a class="btn sec" href="../en/about/index.html">About the lab</a></div>
 </div>
 </div></section>
 
@@ -80,8 +84,8 @@
 </div></section>
 </main>
 <footer class="ft band"><div class="wrap">
-<div><a class="brand" href="../en/"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg><span>FI Labs</span></a><p style="margin-top:10px">Future Intelligence Lab · FILABS (에프아이랩스)</p><p>Seoul, Korea · <a href="mailto:filabs.kr@gmail.com">filabs.kr@gmail.com</a></p></div>
-<nav aria-label="Footer"><a href="../en/services/">Services</a><a href="../en/research/">Research</a><a href="../en/about/">About</a><a href="../en/insights/">Insights</a><a href="../en/contact/">Contact</a><a href="../hanjulkkuk/">App: Hanjulkkuk</a></nav>
+<div><a class="brand" href="../en/index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg><span>FI Labs</span></a><p style="margin-top:10px">Future Intelligence Lab · FILABS (에프아이랩스)</p><p><a href="mailto:filabs.kr@gmail.com">filabs.kr@gmail.com</a></p></div>
+<nav aria-label="Footer"><a href="../en/index.html" aria-current="page">Home</a><a href="../en/services/index.html">Services</a><a href="../en/research/index.html">Research</a><a href="../en/about/index.html">About</a><a href="../en/insights/index.html">Insights</a><a href="../en/contact/index.html">Contact</a><a href="../hanjulkkuk/index.html">App: Hanjulkkuk</a><a href="../index.html" hreflang="ko" lang="ko">한국어</a></nav>
 <p style="width:100%">© 2026 FILABS (에프아이랩스)</p>
 </div></footer>
 <script src="../assets/site.js"></script>

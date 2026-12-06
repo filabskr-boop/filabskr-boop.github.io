@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>연구 — FI Labs</title>
 <meta name="description" content="FI Labs(에프아이랩스)는 AI 도입 전략, 컨설팅, 맞춤형 AI 소프트웨어 개발을 하는 기술 기업입니다.">
-<link rel="alternate" hreflang="en" href="../en/research/">
+<link rel="alternate" hreflang="en" href="../en/research/index.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
@@ -14,9 +14,10 @@
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="hd"><div class="wrap">
-<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg><span>FI Labs</span></a>
+<a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg><span>FI Labs</span></a>
+<a class="lang lang-m" href="../en/research/index.html" hreflang="en" lang="en">EN</a>
 <button class="menu" aria-expanded="false" aria-controls="nav">메뉴</button>
-<nav class="nav" id="nav" aria-label="주 메뉴"><a href="../services/">서비스</a><a href="../research/" aria-current="page">연구</a><a href="../about/">연구소 소개</a><a href="../insights/">인사이트</a><a href="../contact/">문의</a><a class="lang" href="../en/research/" hreflang="en">EN</a></nav>
+<nav class="nav" id="nav" aria-label="주 메뉴"><a href="../index.html">홈</a><a href="../services/index.html">서비스</a><a href="../research/index.html" aria-current="page">연구</a><a href="../about/index.html">연구소 소개</a><a href="../insights/index.html">인사이트</a><a href="../contact/index.html">문의</a><a class="lang" href="../en/research/index.html" hreflang="en" lang="en">EN</a></nav>
 </div></header>
 <main id="main">
 
@@ -36,22 +37,22 @@
 </div>
 <div class="eq" style="margin-top:24px;box-shadow:none;border:1px solid var(--line)"><div class="math"><i>dq</i>/<i>dτ</i> = <span class="coef">1.002</span> <i>p′</i><br><i>dp′</i>/<i>dτ</i> = <span class="coef">−1.000</span> sin <i>q</i></div><p class="src">진자 시험 데이터 · R² 0.998 (dq/dτ 0.998, dp′/dτ 0.999)</p></div>
 </div>
-<figure style="margin:0"><div class="figure"><img src="../assets/research-equation.jpg" width="1280" height="720" alt="왼쪽은 이유를 말하지 않는 블랙박스 모델, 오른쪽은 항과 계수를 하나하나 확인할 수 있는 식별된 방정식" loading="lazy"></div><figcaption class="fig-cap">쇼케이스 영상 장면. 블랙박스 모델과 식별된 방정식의 비교.</figcaption></figure>
+<figure style="margin:0"><div class="figure"><img src="../assets/research-equation.jpg" width="1280" height="560" alt="왼쪽은 이유를 말하지 않는 블랙박스 모델, 오른쪽은 항과 계수를 하나하나 확인할 수 있는 식별된 방정식" loading="lazy"></div><figcaption class="fig-cap">쇼케이스 영상 장면. 블랙박스 모델과 식별된 방정식의 비교.</figcaption></figure>
 </div></section>
 
 <section class="band"><div class="wrap split">
 <div>
 <p class="kicker">데이터가 적을 때 (Phase 2–3)</p>
 <h2>실패 유형은 미리 진단할 수 있었습니다. 모든 시스템에 통하는 보강 방법은 없었습니다.</h2>
-<p class="lead" style="margin-top:18px">네 시스템에서 같은 후보 데이터를 두고 무작위 선택과 D-최적 선택으로 데이터를 보강해 비교했습니다. 문제의 조건수 κ가 클수록 식별이 불안정했고, AEK 모델에서는 D-최적 선택이 수치적으로 불안정했습니다.</p>
+<p class="lead" style="margin-top:18px">네 시스템 각각에서 같은 후보군과 선택 개수를 두고, 무작위 선택과 D-최적 선택으로 데이터를 보강해 비교했습니다. 네 시스템에서 일관되게 앞선 선택법은 없었고, 조건수 κ가 가장 큰 AEK 모델에서는 D-최적 선택이 수치적으로 불안정했습니다. Silverbox의 D-최적 실험에서는 예측 오차(NRMSE)가 0.1126에서 0.1411로 오히려 커졌습니다.</p>
 </div>
-<div><div class="scroll"><table class="tbl"><thead><tr><th scope="col">시스템</th><th scope="col">종류</th><th scope="col">무작위 보강 개선</th><th scope="col">κ</th></tr></thead><tbody><tr><td data-l="시스템"><b>Cart-Pole</b></td><td data-l="종류">시뮬레이션</td><td data-l="무작위 보강 개선" class="num"><span class="dots" aria-hidden="true">●●●●●●●<span class="off">●●●</span></span> 7/10</td><td data-l="κ" class="num">25</td></tr><tr><td data-l="시스템"><b>Lorenz-63</b></td><td data-l="종류">혼돈계 시뮬레이션</td><td data-l="무작위 보강 개선" class="num"><span class="dots" aria-hidden="true">●●●●●●●●●●<span class="off"></span></span> 10/10</td><td data-l="κ" class="num">82</td></tr><tr><td data-l="시스템"><b>Silverbox</b></td><td data-l="종류">실측 회로</td><td data-l="무작위 보강 개선" class="num"><span class="dots" aria-hidden="true">●●●●●●●●●●<span class="off"></span></span> 10/10</td><td data-l="κ" class="num">3.8</td></tr><tr><td data-l="시스템"><b>AEK 모델</b></td><td data-l="종류">시뮬레이션 (모델만)</td><td data-l="무작위 보강 개선" class="num"><span class="dots" aria-hidden="true">●●<span class="off">●●●●●●●●</span></span> 2/10</td><td data-l="κ" class="num warn">4.5 × 10⁴</td></tr></tbody></table></div><p class="fig-cap">Silverbox는 실측 회로, 나머지는 시뮬레이션입니다. AEK는 모델 시뮬레이션만 했습니다. 출처: J. Franklin Institute 투고 원고 결과.</p></div>
+<div><div class="scroll"><table class="tbl"><thead><tr><th scope="col">시스템</th><th scope="col">종류</th><th scope="col" class="num">무작위 선택 점수 양수</th><th scope="col" class="num">조건수 κ</th></tr></thead><tbody><tr><td data-l="시스템"><b>Cart-Pole</b></td><td data-l="종류">시뮬레이션</td><td data-l="무작위 선택 점수 양수" class="num"><span class="dots" aria-hidden="true">●●●●●●●<span class="off">●●●</span></span> 7/10</td><td data-l="조건수 κ" class="num">25</td></tr><tr><td data-l="시스템"><b>Lorenz-63</b></td><td data-l="종류">혼돈계 시뮬레이션</td><td data-l="무작위 선택 점수 양수" class="num"><span class="dots" aria-hidden="true">●●●●●●●●●●<span class="off"></span></span> 10/10</td><td data-l="조건수 κ" class="num">82</td></tr><tr><td data-l="시스템"><b>Silverbox</b></td><td data-l="종류">실측 회로</td><td data-l="무작위 선택 점수 양수" class="num"><span class="dots" aria-hidden="true">●●●●●●●●●●<span class="off"></span></span> 10/10</td><td data-l="조건수 κ" class="num">3.8</td></tr><tr><td data-l="시스템"><b>AEK 모델</b></td><td data-l="종류">시뮬레이션 (모델만)</td><td data-l="무작위 선택 점수 양수" class="num"><span class="dots" aria-hidden="true">●●<span class="off">●●●●●●●●</span></span> 2/10</td><td data-l="조건수 κ" class="num warn">4.5 × 10⁴</td></tr></tbody></table></div><p class="fig-cap">점수 양수 = 무작위 선택 10회 가운데 연구 점수(S_aligned)가 0보다 컸던 횟수. Silverbox는 실측 회로, 나머지는 시뮬레이션이며 AEK는 모델 시뮬레이션만 했습니다. 출처: 학술지 투고 원고의 결과.</p></div>
 </div>
-<div class="wrap" style="margin-top:40px"><figure style="margin:0"><div class="figure"><img src="../assets/research-benchmarks.jpg" width="1280" height="720" alt="네 시스템의 보강 결과와 조건수를 나란히 놓은 비교 장면" loading="lazy"></div><figcaption class="fig-cap">쇼케이스 영상 장면. 시스템별 보강 결과와 조건수.</figcaption></figure>
+<div class="wrap" style="margin-top:40px"><figure style="margin:0"><div class="figure"><img src="../assets/research-benchmarks.jpg" width="1280" height="560" alt="네 시스템의 보강 결과와 조건수를 나란히 놓은 비교 장면" loading="lazy"></div><figcaption class="fig-cap">쇼케이스 영상 장면. 시스템별 보강 결과와 조건수.</figcaption></figure>
 <div class="limits"><h3>이 결과로 말할 수 없는 것</h3><ul>
-<li>고객 프로젝트의 성과가 아닙니다. 공개 연구의 실험 결과입니다.</li>
+<li>고객 프로젝트의 성과가 아닙니다. 쇼케이스에 출품한 연구의 실험 결과입니다.</li>
 <li>실험 조건(후보 데이터 수 · 선택 수 · 시드 10회) 밖의 일반화는 확인하지 않았습니다.</li>
-<li>자율 균형 로봇은 다음 연구의 구상이며, 아직 만들지 않았습니다.</li>
+<li>쇼케이스 영상의 자율 균형 로봇(AEK)은 다음 연구의 구상이며, 아직 만들지 않았습니다.</li>
 </ul></div>
 </div></section>
 
@@ -59,12 +60,12 @@
 <div><p class="kicker">사업에서의 쓸모</p><h2>도입 전에 “이 모델을 믿어도 되나”를 묻는 습관</h2></div>
 <div class="prose"><p>FI Labs는 이 연구에서 쓰는 질문을 기업 과제에도 그대로 씁니다. 무엇을 근거로 답하는지, 데이터가 부족하면 어디서 무너지는지, 그때 무엇을 더 모아야 하는지. 그래서 시제품 단계에서 성공 기준과 함께 실패 조건을 먼저 적어 둡니다.</p>
 <p>고객 사례는 협의를 거쳐 정리되는 대로 이 페이지에 더하겠습니다.</p>
-<div class="btns"><a class="btn pri" href="../contact/">프로젝트 문의</a></div></div>
+<div class="btns"><a class="btn pri" href="../contact/index.html">프로젝트 문의</a></div></div>
 </div></section>
 </main>
 <footer class="ft band"><div class="wrap">
-<div><a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg><span>FI Labs</span></a><p style="margin-top:10px">Future Intelligence Lab · FILABS (에프아이랩스)</p><p>서울 강남 · 개인사업자 · <a href="mailto:filabs.kr@gmail.com">filabs.kr@gmail.com</a></p></div>
-<nav aria-label="바닥 메뉴"><a href="../services/">서비스</a><a href="../research/" aria-current="page">연구</a><a href="../about/">연구소 소개</a><a href="../insights/">인사이트</a><a href="../contact/">문의</a><a href="../hanjulkkuk/">앱: 한줄꾹</a></nav>
+<div><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg><span>FI Labs</span></a><p style="margin-top:10px">Future Intelligence Lab · FILABS (에프아이랩스)</p><p><a href="mailto:filabs.kr@gmail.com">filabs.kr@gmail.com</a></p></div>
+<nav aria-label="바닥 메뉴"><a href="../index.html">홈</a><a href="../services/index.html">서비스</a><a href="../research/index.html" aria-current="page">연구</a><a href="../about/index.html">연구소 소개</a><a href="../insights/index.html">인사이트</a><a href="../contact/index.html">문의</a><a href="../hanjulkkuk/index.html">앱: 한줄꾹</a><a href="../en/research/index.html" hreflang="en" lang="en">EN</a></nav>
 <p style="width:100%">© 2026 FILABS (에프아이랩스)</p>
 </div></footer>
 <script src="../assets/site.js"></script>

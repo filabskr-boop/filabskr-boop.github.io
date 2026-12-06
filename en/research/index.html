@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Research — FI Labs</title>
 <meta name="description" content="FI Labs is a technology company for AI strategy, consulting and custom AI software development.">
-<link rel="alternate" hreflang="ko" href="../../research/">
+<link rel="alternate" hreflang="ko" href="../../research/index.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -14,9 +14,10 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="wrap">
-<a class="brand" href="../../en/"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg><span>FI Labs</span></a>
+<a class="brand" href="../../en/index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg><span>FI Labs</span></a>
+<a class="lang lang-m" href="../../research/index.html" hreflang="ko" lang="ko">한국어</a>
 <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav class="nav" id="nav" aria-label="Main"><a href="../../en/services/">Services</a><a href="../../en/research/" aria-current="page">Research</a><a href="../../en/about/">About</a><a href="../../en/insights/">Insights</a><a href="../../en/contact/">Contact</a><a class="lang" href="../../research/" hreflang="ko">한국어</a></nav>
+<nav class="nav" id="nav" aria-label="Main"><a href="../../en/index.html">Home</a><a href="../../en/services/index.html">Services</a><a href="../../en/research/index.html" aria-current="page">Research</a><a href="../../en/about/index.html">About</a><a href="../../en/insights/index.html">Insights</a><a href="../../en/contact/index.html">Contact</a><a class="lang" href="../../research/index.html" hreflang="ko" lang="ko">한국어</a></nav>
 </div></header>
 <main id="main">
 
@@ -36,35 +37,35 @@
 </div>
 <div class="eq" style="margin-top:24px;box-shadow:none;border:1px solid var(--line)"><div class="math"><i>dq</i>/<i>dτ</i> = <span class="coef">1.002</span> <i>p′</i><br><i>dp′</i>/<i>dτ</i> = <span class="coef">−1.000</span> sin <i>q</i></div><p class="src">Pendulum test data · R² 0.998 (dq/dτ 0.998, dp′/dτ 0.999)</p></div>
 </div>
-<figure style="margin:0"><div class="figure"><img src="../../assets/research-equation.jpg" width="1280" height="720" alt="Left: a black-box model with no stated reason. Right: identified equations whose terms and coefficients can be checked" loading="lazy"></div><figcaption class="fig-cap">Showcase video still: black-box model versus identified equations.</figcaption></figure>
+<figure style="margin:0"><div class="figure"><img src="../../assets/research-equation.jpg" width="1280" height="560" alt="Left: a black-box model with no stated reason. Right: identified equations whose terms and coefficients can be checked" loading="lazy"></div><figcaption class="fig-cap">Showcase video still: black-box model versus identified equations.</figcaption></figure>
 </div></section>
 
 <section class="band"><div class="wrap split">
 <div>
 <p class="kicker">When data is scarce (Phase 2–3)</p>
 <h2>Failure modes could be diagnosed in advance. No augmentation method worked for every system.</h2>
-<p class="lead" style="margin-top:18px">Across four systems, data was augmented from the same pool by random and by D-optimal selection. The larger the condition number κ, the less stable identification was; for the AEK model, D-optimal selection was numerically unstable.</p>
+<p class="lead" style="margin-top:18px">Within each of four systems, data was augmented from the same pool and selection size by random and by D-optimal selection. No method was consistently better across the systems; for the AEK model, which has the largest condition number κ, D-optimal selection was numerically unstable. In the Silverbox D-optimal run, prediction error (NRMSE) rose from 0.1126 to 0.1411.</p>
 </div>
-<div><div class="scroll"><table class="tbl"><thead><tr><th scope="col">System</th><th scope="col">Type</th><th scope="col">Random augmentation improved</th><th scope="col">κ</th></tr></thead><tbody><tr><td data-l="System"><b>Cart-Pole</b></td><td data-l="Type">simulation</td><td data-l="Random augmentation improved" class="num"><span class="dots" aria-hidden="true">●●●●●●●<span class="off">●●●</span></span> 7/10</td><td data-l="κ" class="num">25</td></tr><tr><td data-l="System"><b>Lorenz-63</b></td><td data-l="Type">chaotic simulation</td><td data-l="Random augmentation improved" class="num"><span class="dots" aria-hidden="true">●●●●●●●●●●<span class="off"></span></span> 10/10</td><td data-l="κ" class="num">82</td></tr><tr><td data-l="System"><b>Silverbox</b></td><td data-l="Type">measured circuit</td><td data-l="Random augmentation improved" class="num"><span class="dots" aria-hidden="true">●●●●●●●●●●<span class="off"></span></span> 10/10</td><td data-l="κ" class="num">3.8</td></tr><tr><td data-l="System"><b>AEK model</b></td><td data-l="Type">simulation (model only)</td><td data-l="Random augmentation improved" class="num"><span class="dots" aria-hidden="true">●●<span class="off">●●●●●●●●</span></span> 2/10</td><td data-l="κ" class="num warn">4.5 × 10⁴</td></tr></tbody></table></div><p class="fig-cap">Silverbox is a measured circuit; the others are simulations. AEK is a model-only simulation. Source: results of a manuscript submitted to J. Franklin Institute.</p></div>
+<div><div class="scroll"><table class="tbl"><thead><tr><th scope="col">System</th><th scope="col">Type</th><th scope="col" class="num">Random selection, positive score</th><th scope="col" class="num">Condition no. κ</th></tr></thead><tbody><tr><td data-l="System"><b>Cart-Pole</b></td><td data-l="Type">simulation</td><td data-l="Random selection, positive score" class="num"><span class="dots" aria-hidden="true">●●●●●●●<span class="off">●●●</span></span> 7/10</td><td data-l="Condition no. κ" class="num">25</td></tr><tr><td data-l="System"><b>Lorenz-63</b></td><td data-l="Type">chaotic simulation</td><td data-l="Random selection, positive score" class="num"><span class="dots" aria-hidden="true">●●●●●●●●●●<span class="off"></span></span> 10/10</td><td data-l="Condition no. κ" class="num">82</td></tr><tr><td data-l="System"><b>Silverbox</b></td><td data-l="Type">measured circuit</td><td data-l="Random selection, positive score" class="num"><span class="dots" aria-hidden="true">●●●●●●●●●●<span class="off"></span></span> 10/10</td><td data-l="Condition no. κ" class="num">3.8</td></tr><tr><td data-l="System"><b>AEK model</b></td><td data-l="Type">simulation (model only)</td><td data-l="Random selection, positive score" class="num"><span class="dots" aria-hidden="true">●●<span class="off">●●●●●●●●</span></span> 2/10</td><td data-l="Condition no. κ" class="num warn">4.5 × 10⁴</td></tr></tbody></table></div><p class="fig-cap">Positive score = runs out of ten random selections with study score S_aligned above zero. Silverbox is a measured circuit; the others are simulations, and AEK is model-only. Source: a manuscript submitted to a journal.</p></div>
 </div>
-<div class="wrap" style="margin-top:40px"><figure style="margin:0"><div class="figure"><img src="../../assets/research-benchmarks.jpg" width="1280" height="720" alt="Comparison of augmentation results and condition numbers across four systems" loading="lazy"></div><figcaption class="fig-cap">Showcase video still: augmentation results and condition numbers per system.</figcaption></figure>
+<div class="wrap" style="margin-top:40px"><figure style="margin:0"><div class="figure"><img src="../../assets/research-benchmarks.jpg" width="1280" height="560" alt="Comparison of augmentation results and condition numbers across four systems" loading="lazy"></div><figcaption class="fig-cap">Showcase video still: augmentation results and condition numbers per system.</figcaption></figure>
 <div class="limits"><h3>What these results do not show</h3><ul>
-<li>These are not client results; they are experiments from published research.</li>
-<li>Generalisation beyond the stated conditions (pool size, selection size, ten seeds) was not tested.</li>
-<li>The self-balancing robot is a concept for future work and has not been built.</li>
+<li>These are not client results; they are experiments from the showcase research project.</li>
+<li>Generalization beyond the stated conditions (pool size, selection size, ten seeds) was not tested.</li>
+<li>The self-balancing robot (AEK) shown in the showcase video is a concept for future work and has not been built.</li>
 </ul></div>
 </div></section>
 
 <section class="band dark"><div class="wrap split">
 <div><p class="kicker">Why it matters for business</p><h2>Asking “can we trust this model?” before adopting it</h2></div>
-<div class="prose"><p>FI Labs brings the same questions to client work: what the answer rests on, where it breaks when data is short, and what to collect next. That is why prototypes start with failure conditions written next to the success criteria.</p>
+<div class="prose"><p>FI Labs brings the same questions to client work: what the answer rests on, where it breaks under data scarcity, and what to collect next. That is why prototypes start with failure conditions written next to the success criteria.</p>
 <p>Client cases will be added here once agreed with clients.</p>
-<div class="btns"><a class="btn pri" href="../../en/contact/">Start a project</a></div></div>
+<div class="btns"><a class="btn pri" href="../../en/contact/index.html">Start a project</a></div></div>
 </div></section>
 </main>
 <footer class="ft band"><div class="wrap">
-<div><a class="brand" href="../../en/"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg><span>FI Labs</span></a><p style="margin-top:10px">Future Intelligence Lab · FILABS (에프아이랩스)</p><p>Seoul, Korea · <a href="mailto:filabs.kr@gmail.com">filabs.kr@gmail.com</a></p></div>
-<nav aria-label="Footer"><a href="../../en/services/">Services</a><a href="../../en/research/" aria-current="page">Research</a><a href="../../en/about/">About</a><a href="../../en/insights/">Insights</a><a href="../../en/contact/">Contact</a><a href="../../hanjulkkuk/">App: Hanjulkkuk</a></nav>
+<div><a class="brand" href="../../en/index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg><span>FI Labs</span></a><p style="margin-top:10px">Future Intelligence Lab · FILABS (에프아이랩스)</p><p><a href="mailto:filabs.kr@gmail.com">filabs.kr@gmail.com</a></p></div>
+<nav aria-label="Footer"><a href="../../en/index.html">Home</a><a href="../../en/services/index.html">Services</a><a href="../../en/research/index.html" aria-current="page">Research</a><a href="../../en/about/index.html">About</a><a href="../../en/insights/index.html">Insights</a><a href="../../en/contact/index.html">Contact</a><a href="../../hanjulkkuk/index.html">App: Hanjulkkuk</a><a href="../../research/index.html" hreflang="ko" lang="ko">한국어</a></nav>
 <p style="width:100%">© 2026 FILABS (에프아이랩스)</p>
 </div></footer>
 <script src="../../assets/site.js"></script>
