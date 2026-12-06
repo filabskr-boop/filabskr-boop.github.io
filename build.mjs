@@ -164,7 +164,7 @@ C.home = lang => {
 <picture class="hero-img"><source media="(max-width:720px)" srcset="assets/img/mark-m.webp" type="image/webp"><source srcset="assets/img/mark.webp" type="image/webp"><img src="assets/img/mark.jpg" alt="" width="2400" height="1350" fetchpriority="high"></picture>
 <div class="wrap hero-in">
 <p class="eyebrow mono">FI Labs — Future Intelligence Lab</p>
-<h1 id="h1">${ko ? 'AI 전환을 연구하고,<br>설계하고, 직접 만듭니다.' : 'We research, design<br>and build AI transformation.'}</h1>
+<h1 id="h1">${ko ? 'AI 전환을 연구하고,<br>설계하고, 직접 만듭니다.' : 'We research,<br>design and build<br>AI transformation.'}</h1>
 <p class="hero-lead">${ko ? 'FI Labs는 기업이 AI를 어디에, 어떻게 쓸지 정하고 그 답을 실제로 돌아가는 소프트웨어로 만드는 기술 연구소입니다.' : 'FI Labs is a technology lab that helps companies decide where and how to use AI, then builds the answer as software that runs.'}</p>
 <div class="cta"><a class="btn" href="${H('contact')}">${ko ? '프로젝트 문의' : 'Start a project'}${ARROW}</a><a class="btn ghost" href="${H('services')}">${ko ? '서비스 보기' : 'Our services'}</a></div>
 </div>
