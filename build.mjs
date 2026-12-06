@@ -1,4 +1,4 @@
-﻿// FI Labs 사이트 생성기 v4 — 한 · 영 6쪽을 정적 HTML로 씁니다.
+// FI Labs 사이트 생성기 v4 — 한 · 영 6쪽을 정적 HTML로 씁니다.
 // node build.mjs            → 저장소 루트에 씀 (GitHub Pages)
 // node build.mjs --out DIR  → DIR에 미리보기용으로 씀 (assets 복사)
 // /hanjulkkuk/ · google*.html 은 건드리지 않습니다.
@@ -68,7 +68,7 @@ function shell(lang, page, body) {
 <meta name="theme-color" content="#07090F">
 <link rel="alternate" hreflang="${t.other}" href="${other}">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="${up}assets/site.css">
