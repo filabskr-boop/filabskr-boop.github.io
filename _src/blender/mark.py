@@ -75,6 +75,10 @@ tgt = Vector((0.0, 0.0, 1.7))
 co.rotation_euler = (tgt - co.location).to_track_quat('-Z', 'Y').to_euler()
 cam.dof.focus_object = C
 cam.shift_x = -0.2   # 물체를 화면 오른쪽으로 (왼쪽은 글자 자리)
+if len(argv) > 4 and argv[4] == 'detail':  # 연구 쪽 그림: 코발트 막대 가까이
+    cam.lens = 110; cam.shift_x = 0.0; cam.dof.aperture_fstop = 1.8
+    co.location = (-3.2, -7.0, 3.4)
+    co.rotation_euler = (Vector((0.6, 0.0, 2.2)) - co.location).to_track_quat('-Z', 'Y').to_euler()
 
 sc.render.engine = 'CYCLES'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.device = 'CPU'
 sc.cycles.max_bounces = 16; sc.cycles.transmission_bounces = 16; sc.cycles.caustics_refractive = True

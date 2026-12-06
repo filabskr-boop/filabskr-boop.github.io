@@ -33,22 +33,29 @@ ul,ol{margin:0;padding:0;list-style:none}
 .nav a{text-decoration:none;font-size:15px;color:var(--ink2);padding:6px 0;border-bottom:1px solid transparent}
 .nav a:hover{color:var(--ink)}
 .nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
-.lang{font-family:var(--mono);font-size:12.5px;font-weight:500;text-decoration:none;border:1px solid var(--lineS);border-radius:999px;padding:5px 11px;color:var(--ink2)}
-.lang:hover{border-color:var(--ink);color:var(--ink)}
+.lang{margin:0;display:flex;gap:2px;font-family:var(--mono);font-size:12.5px;font-weight:500;border:1px solid var(--lineS);border-radius:999px;padding:3px}
+.lang span,.lang a{padding:3px 9px;border-radius:999px;text-decoration:none;color:var(--mute)}
+.lang span{background:var(--ink);color:#fff}
+.lang a:hover{color:var(--ink)}
+.hd.on-dark .lang span{background:#fff;color:var(--ink)}
+.hd.on-dark .lang a{color:rgba(255,255,255,.7)}
+.band-fig{margin:0;background:var(--night)}
+.band-fig img{width:100%;height:clamp(240px,38vw,560px);object-fit:cover}
 .menu{display:none;margin-left:auto;font:500 14px var(--sans);background:none;border:1px solid var(--lineS);border-radius:999px;padding:7px 14px;color:inherit;cursor:pointer}
 .hd.on-dark{position:absolute;left:0;right:0;background:transparent;border-bottom-color:rgba(255,255,255,.12);backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff}
 .hd.on-dark .nav a{color:rgba(255,255,255,.78)}
 .hd.on-dark .nav a:hover{color:#fff}
 .hd.on-dark .lang,.hd.on-dark .menu{border-color:rgba(255,255,255,.28);color:#fff}
+.close .mailrow{margin-top:8px}
 
 /* 첫 화면 */
 .hero{position:relative;background:var(--night);color:#fff;min-height:max(680px,100svh);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
-.hero-img{position:absolute;inset:0;z-index:-1}
+.hero-img{position:absolute;inset:0 0 0 18%;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
 .hero-img img{width:100%;height:100%;object-fit:cover;object-position:68% 50%}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,9,15,.92) 0%,rgba(7,9,15,.72) 38%,rgba(7,9,15,0) 70%),linear-gradient(0deg,rgba(7,9,15,.9) 0%,rgba(7,9,15,0) 32%)}
 .hero-in{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:128px;padding-bottom:40px;width:100%}
 .eyebrow{color:var(--blueL);margin-bottom:28px}
-.hero h1{font-size:clamp(36px,5.6vw,84px);font-weight:600;letter-spacing:-.045em;line-height:1.08}
+.hero h1{font-size:clamp(36px,5vw,76px);font-weight:600;letter-spacing:-.045em;line-height:1.08}
 .hero-lead{margin-top:28px;max-width:34em;font-size:clamp(17px,1.5vw,20px);line-height:1.65;color:rgba(233,236,242,.82)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
 .btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px;border:1px solid #fff}
@@ -227,10 +234,11 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media (max-width:720px){
   .hero{min-height:0}
   .hero::before{display:none}
-  .hero-img{position:relative;inset:auto;height:52svh;min-height:320px;z-index:0}
-  .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--night) 0%,rgba(7,9,15,0) 45%),linear-gradient(180deg,rgba(7,9,15,.7) 0%,rgba(7,9,15,0) 30%)}
+  .hero-img{-webkit-mask-image:none;mask-image:none;position:relative;inset:auto;height:42svh;min-height:280px;z-index:0;order:2;margin-top:8px}
+  .hero-index{order:3}
+  .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--night) 0%,rgba(7,9,15,0) 30%),linear-gradient(180deg,var(--night) 0%,rgba(7,9,15,0) 25%)}
   .hero-img img{object-position:62% 50%}
-  .hero-in{padding-top:8px;padding-bottom:28px}
+  .hero-in{order:1;padding-top:104px;padding-bottom:12px}
   .hero h1 br{display:none}
   .steps{grid-template-columns:1fr}
   .steps li+li{padding-left:0;border-left:0;border-top:1px solid var(--lineN)}

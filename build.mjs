@@ -79,7 +79,7 @@ function shell(lang, page, body) {
 <header class="hd${onDark}"><div class="wrap">
 <a class="brand" href="${href(lang, '', depth)}" aria-label="FI Labs ${t.nav['']}">${LOGO}<span>FI Labs</span></a>
 <nav class="nav" id="nav" aria-label="${lang === 'ko' ? '주 메뉴' : 'Main'}">${links}</nav>
-<a class="lang" href="${other}" hreflang="${t.other}" lang="${t.other}">${t.otherLabel}</a>
+<p class="lang"><span aria-current="true">${lang.toUpperCase()}</span><a href="${other}" hreflang="${t.other}" lang="${t.other}">${t.other.toUpperCase()}</a></p>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav" data-open="${t.menu}" data-close="${t.close}">${t.menu}</button>
 </div></header>
 <main id="main">
@@ -259,22 +259,23 @@ ${lab('', ko ? '연구' : 'Research')}
 <h1>${ko ? '현장에 쓰일 AI를<br>연구합니다.' : 'Research for AI<br>that has to work.'}</h1>
 <p class="lead">${ko ? 'FI Labs의 연구는 한 가지 물음에서 출발합니다. 이 모델을 현장에서 믿고 써도 되는가. 연구에서 세운 기준은 그대로 고객의 과제에 씁니다.' : 'Our research starts from one question: can this model be trusted in the field? The standards we set there are the ones we apply to client work.'}</p>
 </div></section>
+<figure class="band-fig"><img src="${'../'.repeat(d)}assets/img/detail.webp" alt="" width="2000" height="900" loading="lazy"></figure>
 <section class="sec"><div class="wrap two">
-<div class="sec-head">${lab('01', ko ? '연구 분야' : 'Areas')}<h2>${ko ? '네 가지 연구 분야' : 'Four research areas'}</h2></div>
-<ol class="areas">${AREAS[lang].map(([h, p], i) => `<li><span class="mono">R${i + 1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol>
+<div class="sec-head">${lab('01', ko ? '공개 연구' : 'Published work')}<h2>${ko ? '연구 기록' : 'Research record'}</h2></div>
+<ul class="pubs"><li>
+<p class="mono meta">2026 · ${ko ? '연세 AI Showcase 출품 · 학술지 투고 원고 (게재 미확정)' : 'Yonsei AI Showcase · journal manuscript (not yet accepted)'}</p>
+<h3>${ko ? 'PoP-AI Lab — 적은 데이터로 물리 시스템의 방정식 찾기' : 'PoP-AI Lab — identifying the equations of physical systems from limited data'}</h3>
+<p>${ko ? '답만 내는 블랙박스 대신, 사람이 근거를 직접 확인할 수 있는 식을 찾는 설명 가능한 AI 연구입니다. 데이터가 부족할 때 모델이 어디서 무너지는지를 미리 알아볼 수 있는지 살폈습니다.' : 'Explainable AI that returns equations people can check, instead of black-box answers. The work examines whether a model’s failure under scarce data can be anticipated in advance.'}</p>
+<p class="mono tags"><span>${ko ? '설명 가능한 AI' : 'Explainable AI'}</span><span>${ko ? '적은 데이터' : 'Scarce data'}</span></p>
+</li></ul>
 </div></section>
 <section class="sec soft"><div class="wrap two">
-<div class="sec-head">${lab('02', ko ? '공개 연구' : 'Published work')}<h2>${ko ? '연구 기록' : 'Research record'}</h2></div>
-<ul class="pubs"><li>
-<p class="mono meta">2026 · ${ko ? '연세 AI Showcase 출품 · 학술지 투고 원고' : 'Yonsei AI Showcase · manuscript under submission'}</p>
-<h3>${ko ? 'PoP-AI Lab — 적은 데이터로 물리 시스템의 방정식 찾기' : 'PoP-AI Lab — identifying the equations of physical systems from limited data'}</h3>
-<p>${ko ? '블랙박스 예측 대신 사람이 항과 계수를 하나하나 확인할 수 있는 방정식을 찾는 설명 가능한 AI 연구입니다. 시뮬레이션과 실측 회로를 포함한 네 가지 시스템에서, 데이터가 부족할 때 식별이 어떻게 무너지는지를 미리 진단할 수 있는지 살폈습니다.' : 'Explainable AI that returns equations whose every term and coefficient can be checked, instead of black-box predictions. Across four systems, including simulations and a measured circuit, the work examines whether failure under scarce data can be diagnosed in advance.'}</p>
-<p class="mono tags"><span>${ko ? '설명 가능한 AI' : 'Explainable AI'}</span><span>${ko ? '적은 데이터' : 'Scarce data'}</span><span>SINDy</span></p>
-</li></ul>
+<div class="sec-head">${lab('02', ko ? '연구 분야' : 'Areas')}<h2>${ko ? '네 가지 연구 분야' : 'Four research areas'}</h2></div>
+<ol class="areas">${AREAS[lang].map(([h, p], i) => `<li><span class="mono">R${i + 1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol>
 </div></section>
 <section class="sec ink close"><div class="wrap">
 <h2>${ko ? '연구의 기준을<br>당신의 과제에.' : 'Research standards,<br>applied to your problem.'}</h2>
-<a class="btn" href="${href(lang, 'contact', d)}">${ko ? '프로젝트 문의' : 'Start a project'}${ARROW}</a>
+${mailBtns(lang)}
 </div></section>`;
 };
 
