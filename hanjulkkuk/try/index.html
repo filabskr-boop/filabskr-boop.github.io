@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFFAF3">
+<title>한줄꾹 웹 체험판</title>
+<style>
+/* VOICE: 다정하고 가벼운 — 실제 Android 앱 화면을 그대로 옮긴 체험판
+   IDEA: 친구 폰에서 바로 눌러 보는 '진짜 앱' (Material 3 화면 구조 그대로)
+   PICTURE: 꾹이 스티커 (앱의 Canvas 그림 코드를 그대로 옮겨 그림)
+   COLOUR and TYPE: 앱 테마 — 크림 바탕 #FFFAF3, 코랄 핑크 #B83F58, 감정 파스텔 8색 / 기기 기본 한글 글꼴
+   LAYOUT: 상단바 · 화면 · 하단 탭, 폭 480px 안, 노치·홈바 안전 영역 */
+:root{--primary:#B83F58;--onPrimary:#fff;--pc:#FFD9DF;--onPc:#3F0614;--sc:#FFE7D6;--onSc:#3A2418;--bg:#FFFAF3;--on:#2E2522;--sv:#F4E8DE;--onSv:#5E4F48;--c:#FBF0E6;--cLow:#FFF5EC;--cHigh:#F6EADF;--cHighest:#F2E4D8;--outline:#B9A79D;--ov:#E6D6CB;--err:#BA1A1A;--tA:.35;color-scheme:light}
+.dark{--primary:#FFB1C0;--onPrimary:#5E1126;--pc:#7C2A3D;--onPc:#FFD9DF;--sc:#4E3A30;--onSc:#FFE7D6;--bg:#1E1916;--on:#EFE0D8;--sv:#4A3F39;--onSv:#D6C3B9;--c:#2A2320;--cLow:#241E1B;--cHigh:#342C28;--cHighest:#3E3531;--outline:#9F8D84;--ov:#4A3F39;--err:#FFB4AB;--tA:.16;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--on)}
+body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit;touch-action:manipulation}
+button{background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--bg);position:relative}
+.trial{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 16px 6px;background:var(--pc);color:var(--onPc);font-size:13px}
+.trial button{font-weight:700;text-decoration:underline;min-height:32px}
+.top{position:sticky;top:0;z-index:5;height:64px;display:flex;align-items:center;gap:4px;padding:0 4px 0 16px;background:var(--bg)}
+.top h1{flex:1;margin:0;font-size:22px;font-weight:400}
+.top.back{padding-left:4px}
+.ib{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;color:var(--onSv)}
+.ib:disabled{opacity:.38}
+.ib svg{width:24px;height:24px;fill:currentColor}
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.pad{padding:20px;display:flex;flex-direction:column;gap:16px}
+.date{font-size:16px;font-weight:500;color:var(--onSv)}
+.hero{display:flex;flex-direction:column;align-items:center;gap:10px}
+.hero h2{margin:0;font-size:22px;font-weight:700;text-align:center}
+.st{display:block;flex:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{border-radius:20px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid transparent;font-size:12px;letter-spacing:.3px}
+.tile.on{border-color:var(--primary);font-weight:700}
+.tile .st{transition:opacity .2s}
+.tile.dim .st{opacity:.55}
+.tile.on .st{transform:scale(1.12)}
+.tile.pop .st{animation:sel .38s cubic-bezier(.34,1.9,.6,1) both}
+@keyframes sel{from{transform:scale(1)}to{transform:scale(1.12)}}
+.tint{background:linear-gradient(rgb(var(--p)/var(--tA)),rgb(var(--p)/var(--tA))),var(--bg)}
+.field{position:relative}
+.field input{width:100%;height:56px;border:1px solid var(--outline);border-radius:20px;background:transparent;padding:16px 16px 0;font-size:16px}
+.field input:focus{outline:none;border:2px solid var(--primary);padding-left:15px}
+.field label{position:absolute;left:16px;top:17px;font-size:16px;color:var(--onSv);pointer-events:none;transition:all .15s}
+.field input:focus+label,.field input:not(:placeholder-shown)+label{top:6px;font-size:12px}
+.field input:focus+label{color:var(--primary)}
+.field input::placeholder{color:transparent}
+.field input:focus::placeholder{color:var(--onSv);opacity:.7}
+.count{font-size:12px;color:var(--onSv);padding:4px 16px 0}
+.btn{min-height:40px;padding:0 24px;border-radius:20px;background:var(--primary);color:var(--onPrimary);font-size:14px;font-weight:600}
+.btn.big{width:100%;height:56px;font-size:16px}
+.btn:disabled{background:var(--sv);color:var(--onSv)}
+.btn:disabled{background:color-mix(in srgb,var(--on) 12%,transparent);color:color-mix(in srgb,var(--on) 38%,transparent)}
+.tb{min-height:40px;padding:0 12px;border-radius:20px;color:var(--primary);font-size:14px;font-weight:600}
+.tb.red{color:var(--err)}
+.center{display:flex;justify-content:center}
+.done{border-radius:28px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.done h2{margin:0;font-size:24px;font-weight:700}
+.lbl{font-size:14px;font-weight:600}
+.badge{background:var(--pc);color:var(--onPc);border-radius:12px;padding:6px 14px;font-size:14px;font-weight:700}
+.bounce{animation:bnc .32s linear}
+@keyframes bnc{31%{transform:scale(1.15)}66%{transform:scale(.97)}100%{transform:scale(1)}}
+.hpop{animation:hp .45s cubic-bezier(.34,1.7,.6,1)}
+@keyframes hp{from{transform:scale(.9)}to{transform:scale(1)}}
+.note{background:var(--cHigh);border-radius:20px;padding:16px;font-size:15px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:6;background:var(--c);display:flex;padding:12px 0 calc(16px + env(safe-area-inset-bottom))}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--onSv)}
+.nav i{width:64px;height:32px;border-radius:16px;display:grid;place-items:center}
+.nav svg{width:24px;height:24px;fill:currentColor}
+.nav .on{color:var(--on);font-weight:700}.nav .on i{background:var(--sc)}
+.nav .fb i{border:1.5px dashed var(--primary)}.nav .fb.on i{border-color:transparent}
+.cal{padding:8px 4px;display:flex;flex-direction:column;gap:10px}
+.mh{display:flex;align-items:center;justify-content:space-between}
+.mh h2{margin:0;font-size:22px;font-weight:400}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:12px;font-weight:500}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:6px}
+.day{min-height:54px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 0;font-size:12px;font-weight:500;border:1px solid transparent}
+.day.today{border-color:var(--primary)}
+.day:disabled{color:color-mix(in srgb,var(--on) 38%,transparent);cursor:default}
+.day .ph{width:23px;height:23px}
+hr{border:0;border-top:1px solid var(--ov);margin:8px 0 0}
+.sum{padding:4px 8px;display:flex;flex-direction:column;gap:8px}
+.sum h3{margin:0;font-size:22px;font-weight:400}.sum h4{margin:0;font-size:14px;font-weight:600}
+.row{display:flex;align-items:center;gap:8px}
+.hint{font-size:13px;color:var(--onSv);padding:0 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:32px;border:1px solid var(--outline);border-radius:8px;padding:0 12px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;white-space:nowrap}
+.chip.on{background:var(--sc);border-color:var(--sc);color:var(--onSc)}
+.list{padding:8px 16px;display:flex;flex-direction:column;gap:10px}
+.card{width:100%;text-align:left;background:var(--cHighest);border-radius:12px;padding:16px;display:flex;gap:14px;align-items:center}
+.card b{display:block;font-size:14px;font-weight:600}
+.card span{display:block;font-size:14px}
+.card .ex,.ex{display:inline-block;font-size:11px;padding:0 6px;border-radius:6px;background:var(--sv);color:var(--onSv);margin-left:6px;font-weight:500;vertical-align:1px}
+.empty{padding-top:64px;display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--onSv)}
+.scrim{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.32);display:flex;animation:fd .2s}
+@keyframes fd{from{opacity:0}}
+.sheet{margin-top:auto;width:100%;max-width:480px;margin-inline:auto;max-height:92vh;overflow-y:auto;background:var(--cHigh);border-radius:28px 28px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;animation:up .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px)}}
+.sheet h2{margin:0;font-size:22px;font-weight:400}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dlg{margin:auto;width:calc(100% - 48px);max-width:400px;max-height:86vh;overflow-y:auto;background:var(--cHigh);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.dlg h2{margin:0;font-size:22px;font-weight:400;line-height:1.3}
+.dlg p{margin:0;font-size:14px;color:var(--onSv)}
+.acts{display:flex;justify-content:flex-end;gap:8px}
+.buddies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media(max-width:430px){.dlg .buddies{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.bd{border-radius:20px;border:1px solid var(--ov);background:var(--bg);padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;font-weight:500}
+.bd.on{border:2px solid var(--primary);background:var(--sc);font-weight:700}
+.set{padding:8px 16px;display:flex;flex-direction:column;gap:22px}
+.set h3{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--primary)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--outline);border-radius:20px;overflow:hidden}
+.seg button{min-height:44px;font-size:14px;font-weight:500;border-left:1px solid var(--outline)}
+.seg button:first-child{border-left:0}
+.seg .on{background:var(--sc);color:var(--onSc);font-weight:700}
+.small{font-size:13px;color:var(--onSv);margin:0}
+.fbv{padding:20px;display:flex;flex-direction:column;gap:20px}
+.fbv h2{margin:0;font-size:24px;line-height:1.3}
+.q{background:var(--cLow);border:1px solid var(--ov);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.q h3{margin:0;font-size:16px}
+.q .flow .chip{height:40px}
+.q input,.q textarea{width:100%;border:1px solid var(--outline);border-radius:12px;background:var(--bg);padding:10px 12px;font-size:16px}
+.q textarea{min-height:84px;resize:vertical}
+.out{width:100%;min-height:160px;border:1px solid var(--outline);border-radius:12px;background:var(--bg);padding:10px 12px;font-size:16px}
+.toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:var(--on);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;max-width:90%;animation:fd .2s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app"><div class="pad"><p>한줄꾹 체험판을 여는 중이에요…</p></div></div>
+<script>
+{
+const EM=[['JOY','기쁨','#FFE08A'],['EXCITEMENT','설렘','#FFC2D6'],['CALM','평온','#B9E8D2'],['MEH','그저그럼','#E3E0DA'],['TIRED','피곤','#D9CCF0'],['SAD','슬픔','#BFDDF7'],['ANGRY','화남','#FFB8A8'],['ANXIOUS','불안','#D4D0A8']];
+const EMO={};EM.forEach(([k,l,c],i)=>EMO[k]={k,l,c,i,rgb:[1,3,5].map(j=>parseInt(c.slice(j,j+2),16)).join(' ')});
+const BUD=[['CAT','고양이'],['DOG','강아지'],['BUNNY','토끼'],['BEAR','곰']];
+const LIMIT=100,KEY='hanjulkkuk-trial-v2';
+/* ---------- 꾹이 그리기: art/sticker_svg.py v3 (= 앱 EmotionSticker.kt) 를 그대로 옮김 ---------- */
+const LINE='#4A3B36';
+const INK={earIn:'#FFC9C9',nose:'#FF8FA3',blush:'#FF8FA3',tear:'#4FA8E8',sweat:'#4FA8E8',angry:'#E84545',star:'#E89B00',heart:'#FF7A9C',tired:'#7E6A9E',dogNose:'#6B4A3D'};
+const BEAR={fur:'#DEB48E',earIn:'#F3DAC0',muzzle:'#F7E7D2',nose:'#543E36',blush:'#F28C8C',pad:'#F4B0B0'};
+function stickerSvg(e,b,s){
+  const sw=Math.max(s*.035,1.2),out=[],f=v=>(v*s).toFixed(2),P=(x,y)=>`${f(x)},${f(y)}`;
+  const add=t=>out.push(t);
+  const path=(d,o={})=>{const st=o.stroke?` stroke="${o.stroke}" stroke-width="${(o.w||sw).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"`:'';add(`<path d="${d}" fill="${o.fill||'none'}"${o.op!=null?` fill-opacity="${o.op}"`:''}${st}${o.extra||''}/>`)};
+  const oval=(x,y,w,h,o={})=>{const t=o.rot?` transform="rotate(${o.rot[0]} ${f(o.rot[1])} ${f(o.rot[2])})"`:'';const st=o.stroke?` stroke="${o.stroke}" stroke-width="${(o.sw||sw).toFixed(2)}"`:'';add(`<ellipse cx="${f(x+w/2)}" cy="${f(y+h/2)}" rx="${f(w/2)}" ry="${f(h/2)}" fill="${o.fill||'none'}"${o.op!=null?` fill-opacity="${o.op}"`:''}${st}${t}/>`)};
+  const circle=(cx,cy,r,o)=>oval(cx-r,cy-r,2*r,2*r,o);
+  const line=(x1,y1,x2,y2,o={})=>add(`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${o.color||LINE}" stroke-width="${(o.w||sw).toFixed(2)}" stroke-linecap="round"/>`);
+  const starPts=(cx,cy,r)=>{const p=[];for(let i=0;i<10;i++){const a=(-90+i*36)*Math.PI/180,rr=i%2?r*.45:r;p.push(P(cx+rr*Math.cos(a),cy+rr*Math.sin(a)))}return 'M'+p.join(' L')+' Z'};
+  const star=(cx,cy,r,c)=>path(starPts(cx,cy,r),{fill:c});
+  const heart=(cx,cy,w,c)=>path(`M${P(cx,cy+w*.35)} C${P(cx-w*.6,cy-w*.1)} ${P(cx-w*.25,cy-w*.55)} ${P(cx,cy-w*.2)} C${P(cx+w*.25,cy-w*.55)} ${P(cx+w*.6,cy-w*.1)} ${P(cx,cy+w*.35)} Z`,{fill:c});
+  const tear=(cx,cy,h,c)=>path(`M${P(cx,cy-h*.6)} C${P(cx+h*.45,cy)} ${P(cx+h*.35,cy+h*.5)} ${P(cx,cy+h*.5)} C${P(cx-h*.35,cy+h*.5)} ${P(cx-h*.45,cy)} ${P(cx,cy-h*.6)} Z`,{fill:c});
+  const z=(cx,cy,w)=>path(`M${P(cx-w,cy-w)} L${P(cx+w,cy-w)} L${P(cx-w,cy+w)} L${P(cx+w,cy+w)}`,{stroke:INK.tired,w:sw});
+  const pop=(cx,cy,r)=>{const p=[];for(const dx of[-1,1])for(const dy of[-1,1])p.push(`M${f(cx+dx*r*.25)},${f(cy+dy*r)} Q${f(cx+dx*r*.25)},${f(cy+dy*r*.25)} ${f(cx+dx*r)},${f(cy+dy*r*.25)}`);
+    add(`<path d="${p.join(' ')}" fill="none" stroke="${INK.angry}" stroke-width="${(sw*1.4).toFixed(2)}" stroke-linecap="round" transform="rotate(45 ${f(cx)} ${f(cy)})"/>`)};
+  const pill=(x,y,w,h,fill)=>add(`<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${f(w/2)}" ry="${f(h/2)}" fill="${fill}" stroke="${LINE}" stroke-width="${sw.toFixed(2)}"/>`);
+  const fur={CAT:'#FFF4E0',DOG:'#F6E3CA',BUNNY:'#FFFDF9',BEAR:BEAR.fur}[b];
+  circle(.5,.5,.5,{fill:EMO[e].c});
+  const droop=e==='SAD'||e==='TIRED';
+  // 귀 (머리 뒤)
+  if(b==='CAT')for(const left of[true,false]){const sx=left?1:-1,bx=left?.22:.78,tx=bx-sx*(droop?.07:.01),ty=droop?.20:.125;
+    path(`M${P(bx-sx*.03,.44)} Q${P(tx,ty-.02)} ${P(tx,ty)} Q${P(bx+sx*.10,ty+.04)} ${P(bx+sx*.20,.30)} Z`,{fill:fur,stroke:LINE});
+    path(`M${P(bx+sx*.01,.36)} Q${P(tx+sx*.03,ty+.06)} ${P(tx+sx*.035,ty+.07)} Q${P(bx+sx*.09,ty+.09)} ${P(bx+sx*.14,.31)} Z`,{fill:INK.earIn})}
+  if(b==='BUNNY')for(const left of[true,false]){const c=left?(droop?[.30,.27]:[.40,.235]):(droop?[.70,.27]:[.61,.245]),ang=left?(droop?-40:-8):(droop?40:9),rot=[ang,c[0],c[1]];
+    oval(c[0]-.065,c[1]-.155,.13,.31,{fill:fur,rot});oval(c[0]-.065,c[1]-.155,.13,.31,{stroke:LINE,rot});oval(c[0]-.0325,c[1]-.11-.02,.065,.22,{fill:'#F6B8C8',rot})}
+  if(b==='BEAR')for(const sx of[-1,1]){if(droop){const c=[.5+sx*.25,.312],rot=[sx*10,c[0],c[1]];oval(c[0]-.092,c[1]-.082,.184,.164,{fill:fur,stroke:LINE,rot});oval(c[0]-.045,c[1]-.036,.09,.08,{fill:BEAR.earIn,rot})}
+    else{const c=[.5+sx*.232,.29];circle(c[0],c[1],.092,{fill:fur,stroke:LINE});circle(c[0]-sx*.005,c[1]+.006,.046,{fill:BEAR.earIn})}}
+  // 머리
+  const H={BUNNY:`M${P(.5,.31)} C${P(.72,.31)} ${P(.85,.48)} ${P(.84,.63)} C${P(.83,.79)} ${P(.68,.85)} ${P(.5,.85)} C${P(.32,.85)} ${P(.17,.79)} ${P(.16,.62)} C${P(.15,.48)} ${P(.28,.31)} ${P(.5,.31)} Z`,
+    CAT:`M${P(.5,.25)} C${P(.74,.25)} ${P(.86,.38)} ${P(.87,.52)} Q${P(.92,.60)} ${P(.85,.655)} Q${P(.86,.70)} ${P(.82,.71)} C${P(.77,.80)} ${P(.64,.84)} ${P(.5,.84)} C${P(.36,.84)} ${P(.23,.80)} ${P(.17,.70)} Q${P(.14,.70)} ${P(.15,.655)} Q${P(.08,.60)} ${P(.13,.52)} C${P(.14,.38)} ${P(.26,.25)} ${P(.5,.25)} Z`,
+    BEAR:`M${P(.5,.29)} C${P(.70,.29)} ${P(.84,.40)} ${P(.855,.58)} C${P(.865,.76)} ${P(.71,.86)} ${P(.5,.86)} C${P(.29,.86)} ${P(.135,.76)} ${P(.145,.58)} C${P(.16,.40)} ${P(.30,.29)} ${P(.5,.29)} Z`,
+    DOG:`M${P(.5,.25)} C${P(.70,.25)} ${P(.84,.33)} ${P(.85,.52)} C${P(.86,.70)} ${P(.78,.84)} ${P(.62,.845)} L${P(.38,.845)} C${P(.22,.84)} ${P(.14,.70)} ${P(.15,.52)} C${P(.16,.33)} ${P(.30,.25)} ${P(.5,.25)} Z`}[b];
+  path(H,{fill:fur});
+  if(b==='CAT')for(const i of[-1,0,1]){const x=.5+i*.06;line(x,.275,x,.345-Math.abs(i)*.02,{color:'#E6AE75',w:sw*1.6})}
+  if(b==='DOG')oval(.53,.27,.20,.15,{fill:'#E5BE96'});
+  path(H,{stroke:LINE});
+  if(b==='DOG')for(const left of[true,false]){const sx=left?1:-1,c=[.5-sx*.345,droop?.50:.45],rot=[sx*(droop?6:16),c[0],c[1]];
+    oval(c[0]-.09,c[1]-.17,.18,.34,{fill:'#BA7D52',rot});oval(c[0]-.09,c[1]-.17,.18,.34,{stroke:LINE,rot})}
+  // 볼
+  const ba={EXCITEMENT:1,JOY:1,ANGRY:1.3,SAD:.6,TIRED:.6,MEH:.6}[e]??.85;
+  const[bc,bo]=e==='ANGRY'?[INK.angry,.45]:[INK.blush,.4*Math.min(ba,1)];
+  if(b==='BUNNY'){oval(.19,.60,.15,.10,{fill:bc,op:+(bo+.1).toFixed(3)});oval(.66,.60,.15,.10,{fill:bc,op:+(bo+.1).toFixed(3)})}
+  else if(b==='BEAR'){const c=e==='ANGRY'?INK.angry:BEAR.blush,op=e==='ANGRY'?bo:Math.min(bo+.25,.8);oval(.193,.58,.124,.078,{fill:c,op});oval(.683,.58,.124,.078,{fill:c,op})}
+  else{oval(.20,.58,.13,.07,{fill:bc,op:bo});oval(.67,.58,.13,.07,{fill:bc,op:bo})}
+  if(b==='DOG')oval(.375,.54,.25,.18,{fill:'#FFF9F0'});
+  if(b==='BEAR')oval(.345,.525,.31,.21,{fill:BEAR.muzzle});
+  if(b==='CAT')for(const[a,c,d,g]of[[.04,.55,.20,.565],[.05,.61,.20,.60],[.96,.55,.80,.565],[.95,.61,.80,.60]])line(a,c,d,g,{w:sw*.65});
+  // 코
+  if(b==='CAT')path(`M${P(.475,.555)} L${P(.525,.555)} L${P(.5,.585)} Z`,{fill:INK.nose,stroke:INK.nose,w:sw*.6});
+  else if(b==='DOG'){oval(.4575,.526,.085,.052,{fill:INK.dogNose});circle(.48,.54,.011,{fill:'#FFFFFF'})}
+  else if(b==='BEAR')path(`M${P(.458,.556)} Q${P(.462,.548)} ${P(.474,.548)} L${P(.526,.548)} Q${P(.538,.548)} ${P(.542,.556)} Q${P(.540,.575)} ${P(.5,.593)} Q${P(.460,.575)} ${P(.458,.556)} Z`,{fill:BEAR.nose});
+  else oval(.478,.55,.044,.03,{fill:INK.nose});
+  // 눈
+  let[lx,rx,y]={CAT:[.36,.64,.47],DOG:[.37,.63,.445],BUNNY:[.345,.655,.525],BEAR:[.335,.665,.495]}[b];
+  const dot=(cx,r=.045)=>{if(b==='BUNNY')r*=1.15;if(b==='CAT')oval(cx-r*.85,y-r*1.15,r*1.7,r*2.3,{fill:LINE});else circle(cx,y,r,{fill:LINE});circle(cx+r*.35,y-r*.35,r*.38,{fill:'#FFFFFF'})};
+  const arc=(cx,up,w=.085,h=.05)=>path(`M${P(cx-w/2,y)} Q${P(cx,up?y-h*1.6:y+h*1.6)} ${P(cx+w/2,y)}`,{stroke:LINE});
+  switch(e){
+    case'JOY':arc(lx,1);arc(rx,1);break;
+    case'EXCITEMENT':star(lx,y,.07,INK.star);star(rx,y,.07,INK.star);if(b==='BEAR'){path(starPts(lx,y,.07),{stroke:LINE,w:sw*.55});path(starPts(rx,y,.07),{stroke:LINE,w:sw*.55})}break;
+    case'CALM':arc(lx,0,.085,.03);arc(rx,0,.085,.03);break;
+    case'MEH':for(const cx of[lx,rx])line(cx-.045,y,cx+.045,y);break;
+    case'TIRED':for(const cx of[lx,rx]){path(`M${P(cx-.042,y)} A${f(.042)},${f(.03)} 0 0,0 ${P(cx+.042,y)} Z`,{fill:LINE});line(cx-.05,y,cx+.05,y)}break;
+    case'SAD':dot(lx,.042);dot(rx,.042);line(lx-.05,y-.07,lx+.04,y-.09,{w:sw*.8});line(rx+.05,y-.07,rx-.04,y-.09,{w:sw*.8});break;
+    case'ANGRY':dot(lx,.036);dot(rx,.036);line(lx-.06,y-.085,lx+.045,y-.05,{w:sw*1.1});line(rx+.06,y-.085,rx-.045,y-.05,{w:sw*1.1});break;
+    case'ANXIOUS':for(const cx of[lx,rx]){circle(cx,y,.05,{fill:'#FFFFFF'});circle(cx,y,.05,{stroke:LINE});circle(cx,y+.008,.018,{fill:LINE})}
+      line(lx-.05,y-.115,lx+.04,y-.135,{w:sw*.8});line(rx+.05,y-.115,rx-.04,y-.135,{w:sw*.8});break;
+  }
+  // 입
+  if(b==='BUNNY')add(`<g transform="translate(${f(.5)} ${f(.63)}) scale(.8) translate(${f(-.5)} ${f(-.63)})">`);
+  const my={BUNNY:.625,BEAR:.635}[b]??.60;
+  switch(e){
+    case'JOY':case'EXCITEMENT':path(`M${P(.43,my+.005)} Q${P(.5,my+.12)} ${P(.57,my+.005)} Z`,{fill:LINE});oval(.465,my+.035,.07,.045,{fill:INK.nose});break;
+    case'CALM':path(`M${P(.44,my)} Q${P(.47,my+.04)} ${P(.5,my+.005)} Q${P(.53,my+.04)} ${P(.56,my)}`,{stroke:LINE});break;
+    case'MEH':line(.45,my+.02,.55,my+.02);break;
+    case'TIRED':oval(.475,my+.005,.05,.06,{stroke:LINE});break;
+    case'SAD':path(`M${P(.45,my+.045)} Q${P(.5,my)} ${P(.55,my+.045)}`,{stroke:LINE});break;
+    case'ANGRY':path(`M${P(.45,my+.04)} Q${P(.5,my+.01)} ${P(.55,my+.04)}`,{stroke:LINE});break;
+    case'ANXIOUS':path(`M${P(.43,my+.03)} Q${P(.455,my+.005)} ${P(.48,my+.03)} Q${P(.505,my+.055)} ${P(.53,my+.03)} Q${P(.555,my+.005)} ${P(.58,my+.03)}`,{stroke:LINE});break;
+  }
+  if(b==='BUNNY'&&e==='CALM')for(const x of[.478,.502])add(`<rect x="${f(x)}" y="${f(my+.035)}" width="${f(.02)}" height="${f(.03)}" rx="${f(.005)}" fill="#FFFFFF"${s>=60?` stroke="${LINE}" stroke-width="${(sw*.5).toFixed(2)}"`:''}/>`);
+  if(b==='BUNNY')add('</g>');
+  // 덧붙임
+  if(b==='BEAR'){
+    switch(e){
+      case'EXCITEMENT':heart(.5,.175,.13,'#E85D82');break;
+      case'JOY':star(.875,.40,.043,INK.star);star(.125,.40,.034,INK.star);break;
+      case'CALM':circle(.5,.18,.038,{fill:'#FFFFFF'});circle(.5,.18,.02,{fill:INK.star});break;
+      case'TIRED':z(.5,.19,.036);z(.62,.12,.022);break;
+      case'SAD':tear(.315,.60,.081,'#6EC8FF');circle(.307,.59,.009,{fill:'#FFFFFF'});break;
+      case'ANGRY':pop(.5,.175,.044);break;
+      case'ANXIOUS':tear(.88,.40,.074,'#5BB8F5');circle(.874,.392,.008,{fill:'#FFFFFF'});break;
+      case'MEH':for(let i=0;i<3;i++)circle(.445+i*.055,.17,.02,{fill:'#6E6560'});break;
+    }
+  }else switch(e){
+    case'EXCITEMENT':heart(.84,.22,.11,INK.heart);break;
+    case'JOY':star(.86,.24,.05,INK.star);b==='DOG'?star(.25,.17,.035,INK.star):star(.14,.30,.035,INK.star);break;
+    case'CALM':circle(.85,.25,.035,{fill:'#FFFFFF'});circle(.85,.25,.018,{fill:INK.star});break;
+    case'TIRED':if(b==='BUNNY'){z(.85,.31,.032);z(.895,.235,.02)}else if(b==='CAT'){z(.45,.165,.032);z(.555,.10,.021)}else{z(.80,.23,.036);z(.71,.13,.024)}break;
+    case'SAD':b==='BUNNY'?tear(.30,.61,.065,INK.tear):tear(.33,.55,.065,INK.tear);break;
+    case'ANGRY':pop(.82,.24,.05);break;
+    case'ANXIOUS':{const p={DOG:[.85,.19],CAT:[.89,.33],BUNNY:[.80,.30]}[b];tear(p[0],p[1],.055,INK.sweat);break}
+    case'MEH':for(let i=0;i<3;i++)circle(.80+i*.045,.22,.014,{fill:LINE,op:.55});break;
+  }
+  // 앞발
+  if(b==='BUNNY')for(const cx of[.39,.61]){pill(cx-.065,.79,.13,.10,fur);circle(cx,.845,.018,{fill:INK.earIn})}
+  else if(b==='BEAR')for(const cx of[.36,.64]){oval(cx-.085,.775,.17,.12,{fill:fur,stroke:LINE});oval(cx-.045,.812,.09,.055,{fill:BEAR.pad})}
+  else for(const cx of[.37,.63]){pill(cx-.075,.78,.15,.11,fur);circle(cx,.84,.022,{fill:INK.earIn})}
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${out.join('')}</svg>`;
+}
+const cache={};
+function sticker(e,size,b=S.buddy,cls=''){
+  const k=e+b+size;
+  if(!cache[k])cache[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(stickerSvg(e,b,size));
+  return `<img class="st ${cls}" src="${cache[k]}" width="${size}" height="${size}" alt="">`;
+}
+
+/* ---------- 상태 (이 브라우저에만 저장) ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const today=()=>ymd(new Date());
+const full=s=>{const d=parse(s);return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cps=t=>[...t].length;
+const NAME_MAX=10,SUG={CAT:['꾹이','나비','치즈'],DOG:['콩이','보리','몽이'],BUNNY:['토리','솜이','당근'],BEAR:['호두','모카','밤이']};
+const bc=w=>{const c=w.charCodeAt(w.length-1);return c>=0xAC00&&c<=0xD7A3?(c-0xAC00)%28!==0:null};
+const jo=(w,a,b)=>{const h=bc(w);return w+(h===null?`${a}(${b})`:h?a:b)};
+const nm=()=>S.name||SUG[S.buddy][0];
+const clipName=t=>[...t].slice(0,NAME_MAX).join('');
+function seed(){const t=today(),out={};
+  [[1,'CALM','퇴근길 노을이 예뻤다'],[2,'JOY','점심에 먹은 김치찌개가 최고'],[4,'TIRED','회의가 길어서 녹초'],[5,'EXCITEMENT','다음 주 여행 숙소 예약 완료!'],[7,'MEH',''],[9,'ANXIOUS','발표 전날이라 조마조마'],[11,'SAD','괜히 울적한 하루'],[13,'JOY','오랜만에 친구랑 통화'],[16,'ANGRY','버스를 눈앞에서 놓침']]
+  .forEach(([n,e,note])=>out[addDays(t,-n)]={e,note,ex:1});return out}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(_){}
+if(!S||!S.entries)S={entries:seed(),buddy:'CAT',name:'',chosen:false,mode:'system',fb:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};
+const V={tab:'today',settings:false,sel:null,note:'',editing:false,month:today().slice(0,7),filter:null,sheet:null,confirm:null,pop:false,bounce:false,heroPop:false};
+
+function streak(){const t=today();let d=S.entries[t]?t:addDays(t,-1),n=0;while(S.entries[d]){n++;d=addDays(d,-1)}return n}
+
+/* ---------- 다크 모드 ---------- */
+const mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+function applyTheme(){const vt=document.documentElement.dataset.theme;
+  const dark=S.mode==='dark'||(S.mode==='system'&&(vt?vt==='dark':!!(mq&&mq.matches)));
+  document.documentElement.classList.toggle('dark',dark);
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#1E1916':'#FFFAF3'}
+if(mq&&mq.addEventListener)mq.addEventListener('change',applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- 아이콘 ---------- */
+const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const IC={home:'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',cal:'M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z',list:'M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z',chat:'M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z',gear:'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z',back:'M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z',l:'M15.41 16.59 10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z',r:'M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z'};
+const TABS=[['today','오늘','home'],['calendar','달력','cal'],['list','목록','list'],['feedback','의견','chat']];
+
+/* ---------- 공통 조각 ---------- */
+function editor(sel,note,idp){
+  return `<div class="grid" role="radiogroup" aria-label="감정">${EM.map(([k,l])=>{const on=sel===k;
+    return `<button class="tile ${on?'on tint':''} ${sel&&!on?'dim':''} ${on&&V.pop?'pop':''}" style="--p:${EMO[k].rgb}" role="radio" aria-checked="${on}" data-act="emo" data-v="${k}">${sticker(k,56)}<span>${l}</span></button>`}).join('')}</div>
+  <div><div class="field"><input id="${idp}note" maxlength="200" placeholder="오늘을 한 줄로 남겨 보세요" value="${esc(note)}" enterkeyhint="done" autocomplete="off"><label for="${idp}note">한 줄 (선택)</label></div>
+  <div class="count" id="${idp}count">${cps(note)} / ${LIMIT}</div></div>`;
+}
+
+/* ---------- 화면들 ---------- */
+function todayView(){
+  const t=today(),en=S.entries[t];
+  let h=`<div class="pad"><div class="date">${full(t)}</div>`;
+  if(en&&!V.editing){const k=streak();
+    h+=`<div class="done tint" style="--p:${EMO[en.e].rgb}">${sticker(en.e,140,S.buddy,V.bounce?'bounce':'')}<h2>오늘도 꾹 완료!</h2><div class="small">${esc(jo(nm(),'이','가'))} 오늘 기록을 꾹 지켜 줄게요</div><div class="lbl">${EMO[en.e].l}</div>
+    ${en.note?`<div>“${esc(en.note)}”</div>`:''}${k>=2?`<div class="badge">${esc(jo(nm(),'과','와'))} 연속 ${k}일째 꾹 중!</div>`:''}<button class="tb" data-act="edit">수정</button></div>
+    <div class="note"><div>달력과 목록 탭에서 기록이 어떻게 모이는지도 눌러 보세요. 다 둘러보셨다면 <b>의견</b> 탭의 질문 4개에 답해 주시면 큰 힘이 돼요.</div><button class="btn" data-act="tab" data-v="feedback">의견 남기러 가기</button></div>`;
+  }else{
+    const s=V.sel;
+    h+=`<div class="hero">${sticker(s||'CALM',112,S.buddy,V.heroPop?'hpop':'')}<h2>${s?`오늘은 ${EMO[s].l}!`:'오늘 기분은 어땠어요?'}</h2><div class="small">${esc(jo(nm(),'과','와'))} 함께 쓰는 한 줄 일기</div></div>${editor(s,V.note,'t')}
+    <button class="btn big" data-act="save" ${s?'':'disabled'}>꾹 남기기</button>${en?'<div class="center"><button class="tb" data-act="cancel">취소</button></div>':''}`;
+  }
+  return h+'</div>';
+}
+function calView(){
+  const[y,m]=V.month.split('-').map(Number),t=today(),first=new Date(y,m-1,1),off=first.getDay(),len=new Date(y,m,0).getDate();
+  const cells=[];for(let i=0;i<off;i++)cells.push('<div></div>');
+  const inMonth=[];
+  for(let d=1;d<=len;d++){const ds=`${y}-${pad(m)}-${pad(d)}`,en=S.entries[ds];if(en)inMonth.push(en);
+    cells.push(`<button class="day ${ds===t?'today':''}" ${ds>t?'disabled':''} data-act="open" data-v="${ds}" aria-label="${full(ds)}${ds===t?', 오늘':''}${en?', '+EMO[en.e].l:''}"><span>${d}</span>${en?sticker(en.e,23):'<span class="ph"></span>'}</button>`)}
+  const cnt={};inMonth.forEach(e=>cnt[e.e]=(cnt[e.e]||0)+1);
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]||EMO[a[0]].i-EMO[b[0]].i).slice(0,3);
+  const cur=t.slice(0,7);
+  return `<div class="cal"><div class="mh"><button class="ib" data-act="month" data-v="-1" aria-label="이전 달">${ic(IC.l)}</button><h2>${y}년 ${m}월</h2><button class="ib" data-act="month" data-v="1" aria-label="다음 달" ${V.month>=cur?'disabled':''}>${ic(IC.r)}</button></div>
+  <div class="wk">${'일월화수목금토'.split('').map(d=>`<span>${d}</span>`).join('')}</div><div class="days">${cells.join('')}</div>
+  <hr><div class="sum"><h3>월간 요약</h3><div>기록한 날 ${inMonth.length}일</div><div>연속 기록 ${streak()}일</div><h4>가장 많이 기록한 감정</h4>
+  ${top.length?top.map(([k,n])=>`<div class="row">${sticker(k,24)}<span>${EMO[k].l} ${n}회</span></div>`).join(''):'<div>이 달의 기록이 없습니다.</div>'}</div>
+  ${Object.values(S.entries).some(e=>e.ex)?'<p class="hint">체험용 예시 기록이 몇 개 들어 있어요. 설정에서 지울 수 있어요.</p>':''}</div>`;
+}
+function listView(){
+  const f=V.filter,items=Object.entries(S.entries).filter(([,e])=>!f||e.e===f).sort((a,b)=>a[0]<b[0]?1:-1);
+  let h=`<div class="chips" role="radiogroup" aria-label="감정 거르기"><button class="chip ${f?'':'on'}" data-act="filter" data-v="">전체</button>${EM.map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-act="filter" data-v="${k}">${sticker(k,20)}${l}</button>`).join('')}</div>`;
+  if(!items.length)return h+`<div class="empty">${sticker(f||'MEH',96)}<div>${f?'이 감정으로 남긴 기록이 없습니다.':'아직 기록이 없습니다.'}</div></div>`;
+  return h+`<div class="list">${items.map(([d,e])=>`<button class="card" data-act="open" data-v="${d}">${sticker(e.e,48)}<div><b>${full(d)}${e.ex?'<span class="ex">예시</span>':''}</b><span class="lbl">${EMO[e.e].l}</span>${e.note?`<span>${esc(e.note)}</span>`:''}</div></button>`).join('')}</div>`;
+}
+const FQ=[
+  ['first','첫인상은 어땠어요?',['별로예요','그냥 그래요','괜찮아요','좋아요','아주 좋아요'],'한마디 (선택)'],
+  ['buddy','가장 마음에 드는 스티커 친구는?',['고양이','강아지','토끼','곰','다 별로예요'],'이유가 있다면 (선택)'],
+  ['daily','매일 쓸 것 같나요?',['쓸 것 같아요','가끔 쓸 것 같아요','안 쓸 것 같아요'],'언제, 왜 그런지 (선택)'],
+  ['wish','아쉬운 점이나 있으면 좋겠는 것은?',null,'불편했던 점, 바라는 기능 무엇이든'],
+];
+function fbView(){
+  const a=S.fb;
+  return `<div class="fbv"><div><h2>한줄꾹, 써 보니 어땠어요?</h2><p class="small" style="margin-top:8px;font-size:15px">질문 4개에 답하고 아래 <b>답변 복사하기</b>를 누른 뒤, 인스타그램 <a href="https://ig.me/m/hanjulkkuk">@hanjulkkuk</a> DM에 붙여 넣어 보내 주세요. 여기 적은 답은 어디에도 전송되지 않아요.</p></div>
+  ${FQ.map(([k,q,opts,ph],i)=>`<div class="q"><h3>${i+1}. ${q}</h3>${opts?`<div class="flow">${opts.map((o,j)=>`<button class="chip ${a[k]===o?'on':''}" data-act="fbopt" data-k="${k}" data-v="${esc(o)}">${k==='buddy'&&j<4?sticker('JOY',24,BUD[j][0]):''}${o}</button>`).join('')}</div>`:''}
+  ${opts?`<input data-fb="${k}t" placeholder="${ph}" value="${esc(a[k+'t']||'')}">`:`<textarea data-fb="${k}t" placeholder="${ph}">${esc(a[k+'t']||'')}</textarea>`}</div>`).join('')}
+  <button class="btn big" data-act="copy">답변 복사하기</button><div id="copyout"></div>
+  <p class="small">이 체험판은 Android 앱 '한줄꾹' 1.0을 웹으로 옮긴 것이라, 알림 등 일부 기능은 빠져 있어요.</p></div>`;
+}
+function setView(){
+  return `<div class="set"><section><h3>스티커 친구</h3>${buddyPicker(S.buddy,'buddy')}<p class="small" style="margin:8px 0 14px">바꾸면 지난 기록 스티커도 함께 바뀌어요.</p>${nameField('sname',S.name,S.buddy)}</section>
+  <section><h3>화면 모드</h3><div class="seg">${[['system','기기 설정'],['light','밝게'],['dark','어둡게']].map(([k,l])=>`<button class="${S.mode===k?'on':''}" data-act="mode" data-v="${k}">${l}</button>`).join('')}</div><p class="small" style="margin-top:8px">실제 앱은 휴대폰의 다크 모드 설정을 따라가요.</p></section>
+  <section><h3>체험 기록</h3><p class="small">체험판 기록은 이 브라우저에만 저장되고, 어디에도 보내지 않아요.</p><div class="flow" style="margin-top:10px"><button class="tb red" data-act="reset">처음부터 다시 체험하기</button></div></section>
+  <section><p class="small">한줄꾹 웹 체험판 · 앱 버전 1.0 기준</p></section></div>`;
+}
+const nameField=(id,val,b)=>`<div><div class="field"><input id="${id}" maxlength="40" placeholder="${SUG[b][0]}" value="${esc(val)}" enterkeyhint="done" autocomplete="off"><label for="${id}">친구 이름</label></div><div class="count" id="${id}c">${cps(val)} / ${NAME_MAX} · 반려동물 이름도 좋아요</div>
+<div class="flow" style="margin-top:8px"><span class="small">추천</span>${SUG[b].map(n=>`<button class="chip ${val===n?'on':''}" data-act="sug" data-id="${id}" data-v="${n}">${n}</button>`).join('')}</div>
+<p class="small" style="margin-top:6px">비워 두면 ${esc(jo(SUG[b][0],'이라고','라고'))} 부를게요.</p></div>`;
+const buddyPicker=(cur,act)=>`<div class="buddies" role="radiogroup">${BUD.map(([k,l])=>`<button class="bd ${cur===k?'on':''}" role="radio" aria-checked="${cur===k}" data-act="${act}" data-v="${k}">${sticker('JOY',56,k)}<span>${l}</span></button>`).join('')}</div>`;
+
+function overlay(){
+  if(V.confirm==='delete')return `<div class="scrim" data-act="nodel"><div class="dlg" role="alertdialog" aria-modal="true"><h2>기록을 삭제할까요?</h2><p>삭제한 기록은 복구할 수 없습니다.</p><div class="acts"><button class="tb" data-act="nodel">취소</button><button class="tb" data-act="del">삭제</button></div></div></div>`;
+  if(V.confirm==='reset')return `<div class="scrim" data-act="noreset"><div class="dlg" role="alertdialog" aria-modal="true"><h2>처음부터 다시 할까요?</h2><p>내가 남긴 체험 기록과 의견 메모가 지워지고, 예시 기록과 친구 고르기부터 다시 시작해요.</p><div class="acts"><button class="tb" data-act="noreset">취소</button><button class="tb" data-act="doreset">다시 하기</button></div></div></div>`;
+  if(!S.chosen)return `<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="bp"><h2 id="bp">함께 기록할 친구를 골라요</h2>${buddyPicker(V.pick||S.buddy,'pick')}${nameField('pname',V.pickName??S.name,V.pick||S.buddy)}<p>설정에서 언제든 바꿀 수 있고, 지난 기록 스티커도 바뀌어요.</p><div class="acts"><button class="tb" data-act="pickdone">이 친구로 할게요</button></div></div></div>`;
+  if(V.sheet){const sh=V.sheet,en=S.entries[sh.date];
+    let h=`<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-modal="true"><h2>${full(sh.date)}</h2>`;
+    if(sh.editing)h+=editor(sh.sel,sh.note,'s')+`<div class="flow"><button class="btn" data-act="ssave" ${sh.sel?'':'disabled'}>꾹 남기기</button><button class="tb" data-act="scancel">취소</button></div>`;
+    else{h+=en?`${sticker(en.e,64)}<div style="font-size:16px;font-weight:600">${EMO[en.e].l}</div>${en.note?`<div>${esc(en.note)}</div>`:''}`:'<div>이 날의 기록이 없습니다.</div>';
+      h+=`<div class="flow"><button class="btn" data-act="sedit">${en?'수정':'새로 쓰기'}</button>${en?'<button class="tb red" data-act="askdel">삭제</button>':''}<button class="tb" data-act="close">닫기</button></div>`}
+    return h+'</div></div>'}
+  return '';
+}
+
+function render(){
+  applyTheme();
+  const title=V.settings?'설정':TABS.find(t=>t[0]===V.tab)[1];
+  const y=window.scrollY;
+  document.getElementById('app').innerHTML=
+   `<div class="trial"><span>웹 체험판 · 실제 앱은 Android로 곧 나와요</span>${V.tab!=='feedback'||V.settings?'<button data-act="tab" data-v="feedback">의견 남기기</button>':''}</div>
+   <header class="top ${V.settings?'back':''}">${V.settings?`<button class="ib" data-act="back" aria-label="뒤로">${ic(IC.back)}</button>`:''}<h1>${title}</h1>${V.settings?'':`<button class="ib" data-act="settings" aria-label="설정">${ic(IC.gear)}</button>`}</header>
+   <main>${V.settings?setView():V.tab==='today'?todayView():V.tab==='calendar'?calView():V.tab==='list'?listView():fbView()}</main>
+   ${V.settings?'':`<nav class="nav">${TABS.map(([k,l,i])=>`<button class="${V.tab===k?'on':''} ${k==='feedback'?'fb':''}" data-act="tab" data-v="${k}" aria-current="${V.tab===k}"><i>${ic(IC[i])}</i>${l}</button>`).join('')}</nav>`}
+   ${overlay()}`;
+  V.pop=V.bounce=V.heroPop=false;
+  return y;
+}
+function go(keepScroll){const y=render();window.scrollTo(0,keepScroll?y:0)}
+let toastT;
+function toast(msg){document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=msg;document.body.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),2400)}
+function trimNote(t){return [...t].slice(0,LIMIT).join('')}
+function saveToday(){if(!V.sel)return;S.entries[today()]={e:V.sel,note:V.note.trim()};V.editing=false;V.bounce=true;save();go(false)}
+function saveSheet(){const sh=V.sheet;if(!sh.sel)return;S.entries[sh.date]={e:sh.sel,note:sh.note.trim()};save();V.sheet=null;go(true)}
+function fbText(){const a=S.fb;return ['[한줄꾹 체험 의견]',`(내가 지은 친구 이름: ${nm()} · ${BUD.find(b=>b[0]===S.buddy)[1]})`,...FQ.map(([k,q,opts],i)=>`${i+1}. ${q}\n→ ${[opts?a[k]:'',a[k+'t']].filter(Boolean).join(' / ')||'(답 없음)'}`)].join('\n\n')}
+
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('[data-act]');if(!el)return;
+  const a=el.dataset.act,v=el.dataset.v;
+  if(el.classList.contains('scrim')&&ev.target!==el)return;
+  switch(a){
+    case'tab':V.tab=v;V.settings=false;go(false);break;
+    case'settings':V.settings=true;go(false);break;
+    case'back':V.settings=false;go(false);break;
+    case'emo':if(V.sheet&&V.sheet.editing){V.sheet.sel=v}else{V.heroPop=V.sel!==v;V.sel=v}V.pop=true;go(true);break;
+    case'save':saveToday();break;
+    case'edit':{const en=S.entries[today()];V.sel=en.e;V.note=en.note;V.editing=true;go(true);break}
+    case'cancel':V.editing=false;V.sel=null;V.note='';go(true);break;
+    case'month':{const[y,m]=V.month.split('-').map(Number),d=new Date(y,m-1+Number(v),1);V.month=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;go(true);break}
+    case'filter':V.filter=v||null;go(true);break;
+    case'open':V.sheet={date:v,editing:false};go(true);break;
+    case'close':V.sheet=null;go(true);break;
+    case'sedit':{const en=S.entries[V.sheet.date];Object.assign(V.sheet,{editing:true,sel:en?en.e:null,note:en?en.note:''});go(true);break}
+    case'scancel':V.sheet.editing=false;go(true);break;
+    case'ssave':saveSheet();break;
+    case'askdel':V.confirm='delete';go(true);break;
+    case'nodel':V.confirm=null;go(true);break;
+    case'del':delete S.entries[V.sheet.date];save();V.confirm=null;V.sheet=null;if(V.tab==='today'){V.sel=null;V.note=''}go(true);break;
+    case'pick':V.pick=v;go(true);break;
+    case'sug':if(el.dataset.id==='pname')V.pickName=v;else{S.name=v;save();toast(`이제 ${jo(v,'이라고','라고')} 부를게요`)}go(true);break;
+    case'pickdone':S.buddy=V.pick||S.buddy;S.name=(V.pickName??S.name).trim();S.chosen=true;save();go(false);break;
+    case'buddy':S.buddy=v;save();go(true);toast(`${BUD.find(b=>b[0]===v)[1]} 친구로 바꿨어요`);break;
+    case'mode':S.mode=v;save();go(true);break;
+    case'reset':V.confirm='reset';go(true);break;
+    case'noreset':V.confirm=null;go(true);break;
+    case'doreset':S={entries:seed(),buddy:'CAT',name:'',chosen:false,mode:S.mode,fb:{}};save();Object.assign(V,{confirm:null,settings:false,tab:'today',sel:null,note:'',editing:false,pick:null,pickName:null,filter:null,month:today().slice(0,7)});go(false);break;
+    case'fbopt':{const k=el.dataset.k;S.fb[k]=S.fb[k]===v?'':v;save();go(true);break}
+    case'copy':{const txt=fbText(),box=document.getElementById('copyout');
+      box.innerHTML=`<p class="small" style="margin-bottom:8px">아래 내용을 인스타 @hanjulkkuk DM으로 보내 주세요. 복사가 안 되면 글을 길게 눌러 전체 선택 후 복사해 주세요.</p><textarea class="out" readonly></textarea>`;
+      const ta=box.querySelector('textarea');ta.value=txt;
+      const ok=()=>toast('복사했어요. 인스타 DM에 붙여 넣어 보내 주세요!'),fail=()=>{ta.focus();ta.select();try{document.execCommand('copy')?ok():toast('글을 길게 눌러 복사해 주세요')}catch(_){toast('글을 길게 눌러 복사해 주세요')}};
+      try{navigator.clipboard.writeText(txt).then(ok,fail)}catch(_){fail()}break}
+  }
+});
+document.addEventListener('input',ev=>{
+  const t=ev.target;
+  if(t.id==='tnote'||t.id==='snote'){const v=trimNote(t.value);if(v!==t.value)t.value=v;
+    if(t.id==='tnote')V.note=v;else V.sheet.note=v;
+    const c=document.getElementById(t.id[0]+'count');if(c)c.textContent=`${cps(v)} / ${LIMIT}`}
+  if(t.id==='pname'||t.id==='sname'){const v=clipName(t.value);if(v!==t.value)t.value=v;
+    if(t.id==='pname')V.pickName=v;else{S.name=v.trim();save()}
+    const c=document.getElementById(t.id+'c');if(c)c.textContent=`${cps(v)} / ${NAME_MAX} · 반려동물 이름도 좋아요`}
+  if(t.dataset.fb){S.fb[t.dataset.fb]=t.value;save()}
+});
+document.addEventListener('change',ev=>{if(ev.target.id==='sname'&&!V.confirm)go(true)});
+document.addEventListener('keydown',ev=>{
+  if(ev.key==='Enter'&&!ev.isComposing&&(ev.target.id==='pname'||ev.target.id==='sname')){ev.preventDefault();ev.target.blur();if(ev.target.id==='sname')toast(`이제 ${jo(nm(),'이라고','라고')} 부를게요`)}
+  if(ev.key==='Enter'&&!ev.isComposing&&(ev.target.id==='tnote'||ev.target.id==='snote')){ev.preventDefault();ev.target.blur();ev.target.id==='tnote'?saveToday():V.sheet.sel&&saveSheet()}
+  if(ev.key==='Escape'&&(V.sheet||V.confirm)){if(V.confirm)V.confirm=null;else V.sheet=null;go(true)}
+});
+go(false);
+}
+</script>
+</body>
+</html>
