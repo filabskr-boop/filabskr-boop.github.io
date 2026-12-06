@@ -10,6 +10,11 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const outIdx = process.argv.indexOf('--out');
 const OUT = outIdx > 0 ? process.argv[outIdx + 1] : ROOT;
 const PREVIEW = outIdx > 0;
+// 도메인을 사면 여기에 적습니다 (예: 'https://filabs.kr'). 또는 node build.mjs --site https://...
+// 비어 있으면 canonical · og:url · sitemap.xml 을 쓰지 않습니다.
+const DOMAIN = '';
+const siteIdx = process.argv.indexOf('--site');
+const BASE = (siteIdx > 0 ? process.argv[siteIdx + 1] : DOMAIN).replace(/\/$/, '');
 
 const SITE = {
   email: 'filabs.kr@gmail.com',
@@ -30,7 +35,15 @@ const T = {
     nav: { '': '홈', services: '서비스', research: '연구', about: '연구소', insights: '인사이트', contact: '문의' },
     skip: '본문으로 건너뛰기', copy: '주소 복사', copied: '복사했습니다',
     title: { '': 'FI Labs — AI 전환을 연구하고 만드는 기술 연구소', services: '서비스 — FI Labs', research: '연구 — FI Labs', about: '연구소 — FI Labs', insights: '인사이트 — FI Labs', contact: '문의 — FI Labs' },
-    desc: 'FI Labs(에프아이랩스)는 기업의 AI 도입 전략, 컨설팅, 맞춤형 AI 소프트웨어 개발을 하는 서울의 기술 연구소입니다.',
+    desc: {
+      '': 'FI Labs(에프아이랩스)는 기업의 AI 도입 전략, 컨설팅, 맞춤형 AI 소프트웨어 개발을 하는 서울의 기술 연구소입니다.',
+      services: 'AI 도입 전략, AI 전환 · 사업화 컨설팅, 맞춤형 AI 소프트웨어 개발. FI Labs가 하는 일과 일하는 순서를 소개합니다.',
+      research: 'FI Labs의 공개 연구와 연구 분야를 소개합니다.',
+      about: 'FI Labs 연구소의 일하는 원칙과 연구소장을 소개합니다.',
+      insights: 'FI Labs가 연구와 프로젝트에서 얻은 생각을 공유합니다.',
+      contact: 'FI Labs 프로젝트 문의: filabs.kr@gmail.com',
+    },
+    locale: 'ko_KR', og: 'og.jpg',
     app: '앱: 한줄꾹', place: '서울',
   },
   en: {
@@ -38,7 +51,15 @@ const T = {
     nav: { '': 'Home', services: 'Services', research: 'Research', about: 'Lab', insights: 'Insights', contact: 'Contact' },
     skip: 'Skip to content', copy: 'Copy address', copied: 'Copied',
     title: { '': 'FI Labs — A technology lab for AI transformation', services: 'Services — FI Labs', research: 'Research — FI Labs', about: 'The Lab — FI Labs', insights: 'Insights — FI Labs', contact: 'Contact — FI Labs' },
-    desc: 'FI Labs is a Seoul-based technology lab for AI strategy, consulting and custom AI software.',
+    desc: {
+      '': 'FI Labs is a Seoul-based technology lab for AI strategy, consulting and custom AI software.',
+      services: 'AI adoption strategy, transformation and commercialization consulting, and custom AI software development.',
+      research: 'Published research and research areas at FI Labs.',
+      about: 'How FI Labs works, and who leads the lab.',
+      insights: 'Notes from FI Labs research and projects.',
+      contact: 'Start a project with FI Labs: filabs.kr@gmail.com',
+    },
+    locale: 'en_US', og: 'og-en.jpg',
     app: 'App: Hanjulkkuk', place: 'Seoul',
   },
 };
@@ -49,6 +70,41 @@ const ARROW = `<svg class="ar" viewBox="0 0 16 16" aria-hidden="true" focusable=
 const depthOf = (lang, page) => (lang === 'en' ? 1 : 0) + (page ? 1 : 0);
 function href(lang, page, depth) {
   return '../'.repeat(depth) + (lang === 'en' ? 'en/' : '') + (page ? page + '/' : '') + 'index.html';
+}
+
+const absUrl = (lang, page) => BASE + '/' + (lang === 'en' ? 'en/' : '') + (page ? page + '/' : '');
+function headMeta(lang, page, up, other) {
+  const t = T[lang];
+  const img = BASE ? `${BASE}/assets/img/${t.og}` : `${up}assets/img/${t.og}`;
+  const out = [];
+  if (BASE) {
+    out.push(`<link rel="canonical" href="${absUrl(lang, page)}">`);
+    out.push(`<link rel="alternate" hreflang="ko" href="${absUrl('ko', page)}">`);
+    out.push(`<link rel="alternate" hreflang="en" href="${absUrl('en', page)}">`);
+    out.push(`<link rel="alternate" hreflang="x-default" href="${absUrl('ko', page)}">`);
+    out.push(`<meta property="og:url" content="${absUrl(lang, page)}">`);
+  } else {
+    out.push(`<link rel="alternate" hreflang="${t.other}" href="${other}">`);
+  }
+  out.push(`<meta property="og:type" content="website">`);
+  out.push(`<meta property="og:site_name" content="FI Labs">`);
+  out.push(`<meta property="og:locale" content="${t.locale}">`);
+  out.push(`<meta property="og:title" content="${t.title[page]}">`);
+  out.push(`<meta property="og:description" content="${t.desc[page]}">`);
+  out.push(`<meta property="og:image" content="${img}">`);
+  out.push(`<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`);
+  out.push(`<meta name="twitter:card" content="summary_large_image">`);
+  return out.join('\n');
+}
+function orgLd(lang) {
+  const o = {
+    '@context': 'https://schema.org', '@type': 'Organization',
+    name: 'FI Labs', alternateName: ['FILABS', '에프아이랩스'],
+    email: SITE.email, description: T[lang].desc[''],
+    founder: { '@type': 'Person', name: SITE.director[lang] },
+  };
+  if (BASE) { o.url = BASE + '/'; o.logo = BASE + '/assets/apple-touch-icon.png'; }
+  return `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
 }
 
 function shell(lang, page, body) {
@@ -64,15 +120,18 @@ function shell(lang, page, body) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${t.title[page]}</title>
-<meta name="description" content="${t.desc}">
+<meta name="description" content="${t.desc[page]}">
 <meta name="theme-color" content="#07090F">
-<link rel="alternate" hreflang="${t.other}" href="${other}">
+${headMeta(lang, page, up, other)}
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="${up}assets/site.css">
 <link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${up}assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${up}assets/apple-touch-icon.png">
+${page === '' ? orgLd(lang) : ''}
 </head>
 <body class="p-${page || 'home'}">
 <a class="skip" href="#main">${t.skip}</a>
@@ -369,4 +428,35 @@ function copyDir(a, b) {
   }
 }
 if (PREVIEW) copyDir(join(ROOT, 'assets'), join(OUT, 'assets'));
+
+// 404: 어느 깊이에서 열려도 되도록 절대 경로 (도메인 뿌리에 올린다는 전제)
+writeFileSync(join(OUT, '404.html'), `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>페이지를 찾을 수 없습니다 — FI Labs</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#07090F;color:#E9ECF2;font-family:Pretendard Variable,Pretendard,system-ui,-apple-system,'Malgun Gothic',sans-serif}
+main{padding:32px;max-width:520px}.m{font-family:ui-monospace,Menlo,Consolas,monospace;color:#8AA6FF;font-size:13px;letter-spacing:.08em}
+h1{font-size:32px;line-height:1.25;margin:14px 0 10px;letter-spacing:-.02em}p{color:#A9B0BE;line-height:1.7;margin:0 0 24px}
+a{color:#fff;margin-right:18px}
+</style>
+</head>
+<body><main>
+<p class="m">404 — FI LABS</p>
+<h1>페이지를 찾을 수 없습니다.</h1>
+<p>주소가 바뀌었거나 없는 페이지입니다. / This page does not exist.</p>
+<a href="/">홈으로</a><a href="/en/">English</a>
+</main></body>
+</html>
+`);
+
+writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\n' + (BASE ? `\nSitemap: ${BASE}/sitemap.xml\n` : ''));
+if (BASE) {
+  const urls = ['ko', 'en'].flatMap(l => PAGES.map(p => `<url><loc>${absUrl(l, p)}</loc></url>`));
+  writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+}
 console.log(`wrote ${n} pages to ${OUT}${PREVIEW ? ' (preview)' : ''}`);
