@@ -30,7 +30,7 @@
 <h2 style="margin-top:0">When data is scarce, how far can you trust a model?</h2>
 <p class="meta">December 2026 · Jaehyun Lee</p><p class="lead" style="margin-top:12px">Drawing on experiments with four physical systems, this note sets out how to verify a model when data is scarce.</p>
 <p style="margin-top:24px">Most corporate AI projects begin where data is thin: a few weeks of pilot logs, the judgment of a handful of people, one season’s results. Trusting a model just because its answer looks plausible leaves you unable to explain later why it went wrong.</p>
-<p>Comparing four systems in the PoP-AI Lab work made two things clear. First, how identification would fail under scarce data could be diagnosed in advance. Second, no augmentation method worked everywhere: the same random selection raised the score ten times out of ten on one system and only two out of ten on another.</p>
+<p>Comparing four systems in the PoP-AI Lab work made two things clear. First, how identification would fail under scarce data could be diagnosed in advance. Second, no selection method was consistently better across the four systems: random selection gave a positive study score (S_aligned) in all ten runs on one system but in only two of ten on another.</p>
 <h3>Applied to company projects</h3>
 <ul>
 <li>Write failure conditions before the prototype: decide first what result would stop the work.</li>

@@ -33,9 +33,9 @@
 <h2>Equations you can check, not a black box</h2>
 <div class="prose" style="margin-top:18px">
 <p>SINDy (Sparse Identification of Nonlinear Dynamics) finds equations by keeping only the candidate terms the data actually needs. Because the result is an equation, the surviving terms and their coefficients can be compared directly with known physics.</p>
-<p>In the pendulum experiment (Phase 1) two equations were found on the learned latent variables. Of the candidate terms 1, p′ and sin q, exactly one survived in each, with test R² 0.998.</p>
+<p>In the pendulum simulation (Phase 1) two equations were found on the learned latent variables. Of the candidate terms 1, p′ and sin q, exactly one survived in each, with test R² 0.998.</p>
 </div>
-<div class="eq" style="margin-top:24px;box-shadow:none;border:1px solid var(--line)"><div class="math"><i>dq</i>/<i>dτ</i> = <span class="coef">1.002</span> <i>p′</i><br><i>dp′</i>/<i>dτ</i> = <span class="coef">−1.000</span> sin <i>q</i></div><p class="src">Pendulum test data · R² 0.998 (dq/dτ 0.998, dp′/dτ 0.999)</p></div>
+<div class="eqbox"><div class="math"><i>dq</i>/<i>dτ</i> = <span class="coef">1.002</span> <i>p′</i><br><i>dp′</i>/<i>dτ</i> = <span class="coef">−1.000</span> sin <i>q</i></div><p class="src">Pendulum test data · R² 0.998 (dq/dτ 0.998, dp′/dτ 0.999)</p></div>
 </div>
 <figure style="margin:0"><div class="figure"><img src="../../assets/research-equation.jpg" width="1280" height="560" alt="Left: a black-box model with no stated reason. Right: identified equations whose terms and coefficients can be checked" loading="lazy"></div><figcaption class="fig-cap">Showcase video still: black-box model versus identified equations.</figcaption></figure>
 </div></section>
@@ -43,7 +43,7 @@
 <section class="band"><div class="wrap split">
 <div>
 <p class="kicker">When data is scarce (Phase 2–3)</p>
-<h2>Failure modes could be diagnosed in advance. No augmentation method worked for every system.</h2>
+<h2>Failure modes could be diagnosed in advance. No selection method was consistently better across the four systems.</h2>
 <p class="lead" style="margin-top:18px">Within each of four systems, data was augmented from the same pool and selection size by random and by D-optimal selection. No method was consistently better across the systems; for the AEK model, which has the largest condition number κ, D-optimal selection was numerically unstable. In the Silverbox D-optimal run, prediction error (NRMSE) rose from 0.1126 to 0.1411.</p>
 </div>
 <div><div class="scroll"><table class="tbl"><thead><tr><th scope="col">System</th><th scope="col">Type</th><th scope="col" class="num">Random selection, positive score</th><th scope="col" class="num">Condition no. κ</th></tr></thead><tbody><tr><td data-l="System"><b>Cart-Pole</b></td><td data-l="Type">simulation</td><td data-l="Random selection, positive score" class="num"><span class="dots" aria-hidden="true">●●●●●●●<span class="off">●●●</span></span> 7/10</td><td data-l="Condition no. κ" class="num">25</td></tr><tr><td data-l="System"><b>Lorenz-63</b></td><td data-l="Type">chaotic simulation</td><td data-l="Random selection, positive score" class="num"><span class="dots" aria-hidden="true">●●●●●●●●●●<span class="off"></span></span> 10/10</td><td data-l="Condition no. κ" class="num">82</td></tr><tr><td data-l="System"><b>Silverbox</b></td><td data-l="Type">measured circuit</td><td data-l="Random selection, positive score" class="num"><span class="dots" aria-hidden="true">●●●●●●●●●●<span class="off"></span></span> 10/10</td><td data-l="Condition no. κ" class="num">3.8</td></tr><tr><td data-l="System"><b>AEK model</b></td><td data-l="Type">simulation (model only)</td><td data-l="Random selection, positive score" class="num"><span class="dots" aria-hidden="true">●●<span class="off">●●●●●●●●</span></span> 2/10</td><td data-l="Condition no. κ" class="num warn">4.5 × 10⁴</td></tr></tbody></table></div><p class="fig-cap">Positive score = runs out of ten random selections with study score S_aligned above zero. Silverbox is a measured circuit; the others are simulations, and AEK is model-only. Source: a manuscript submitted to a journal.</p></div>
@@ -59,7 +59,7 @@
 <section class="band dark"><div class="wrap split">
 <div><p class="kicker">Why it matters for business</p><h2>Asking “can we trust this model?” before adopting it</h2></div>
 <div class="prose"><p>FI Labs brings the same questions to client work: what the answer rests on, where it breaks under data scarcity, and what to collect next. That is why prototypes start with failure conditions written next to the success criteria.</p>
-<p>Client cases will be added here once agreed with clients.</p>
+<p>Client cases · Coming soon</p>
 <div class="btns"><a class="btn pri" href="../../en/contact/index.html">Start a project</a></div></div>
 </div></section>
 </main>

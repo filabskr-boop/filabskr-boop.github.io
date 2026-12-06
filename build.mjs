@@ -248,7 +248,7 @@ ${B.map(([en, h, when, out], i) => `<section class="band ${i % 2 ? '' : 'white'}
 <section class="band dark"><div class="wrap">
 <div class="sec-head"><h2>${ko ? '진행 순서' : 'Sequence'}</h2><p class="lead">${ko ? '가격과 기간은 진단 뒤에 범위를 함께 보고 정합니다.' : 'Price and timeline are set together after diagnosis, once the scope is clear.'}</p></div>
 ${route(lang)}
-<p class="cases" style="color:#B9C3D9;border-color:#3A4A75">${ko ? '고객 사례는 고객과 협의해 공개를 준비하고 있습니다.' : 'Client cases are being prepared for publication with our clients’ agreement.'}</p>
+<p class="cases" style="color:#B9C3D9;border-color:#3A4A75">${ko ? '고객 사례 · 공개 예정' : 'Client cases · Coming soon'}</p>
 <div class="btns"><a class="btn pri" href="${href(lang, 'contact', d)}">${ko ? '프로젝트 문의' : 'Start a project'}</a></div>
 </div></section>`;
 };
@@ -271,9 +271,9 @@ C.research = lang => {
 <h2>${ko ? '블랙박스 대신, 확인할 수 있는 식' : 'Equations you can check, not a black box'}</h2>
 <div class="prose" style="margin-top:18px">
 <p>${ko ? 'SINDy(Sparse Identification of Nonlinear Dynamics)는 후보 항의 목록에서 데이터를 설명하는 데 꼭 필요한 항만 남겨 방정식을 찾는 기법입니다. 결과가 식이므로 어떤 항이 남았는지, 계수가 얼마인지를 알려진 물리 법칙과 직접 대조할 수 있습니다.' : 'SINDy (Sparse Identification of Nonlinear Dynamics) finds equations by keeping only the candidate terms the data actually needs. Because the result is an equation, the surviving terms and their coefficients can be compared directly with known physics.'}</p>
-<p>${ko ? '진자 실험(Phase 1)에서는 학습한 잠재 변수 위에서 두 식을 찾았습니다. 후보 항 1 · p′ · sin q 가운데 각 식에 하나씩만 남았고, 시험 데이터 설명력은 R² 0.998입니다.' : 'In the pendulum experiment (Phase 1) two equations were found on the learned latent variables. Of the candidate terms 1, p′ and sin q, exactly one survived in each, with test R² 0.998.'}</p>
+<p>${ko ? '진자 시뮬레이션(Phase 1)에서는 학습한 잠재 변수 위에서 두 식을 찾았습니다. 후보 항 1 · p′ · sin q 가운데 각 식에 하나씩만 남았고, 시험 데이터 설명력은 R² 0.998입니다.' : 'In the pendulum simulation (Phase 1) two equations were found on the learned latent variables. Of the candidate terms 1, p′ and sin q, exactly one survived in each, with test R² 0.998.'}</p>
 </div>
-<div class="eq" style="margin-top:24px;box-shadow:none;border:1px solid var(--line)"><div class="math"><i>dq</i>/<i>dτ</i> = <span class="coef">1.002</span> <i>p′</i><br><i>dp′</i>/<i>dτ</i> = <span class="coef">−1.000</span> sin <i>q</i></div><p class="src">${ko ? '진자 시험 데이터 · R² 0.998 (dq/dτ 0.998, dp′/dτ 0.999)' : 'Pendulum test data · R² 0.998 (dq/dτ 0.998, dp′/dτ 0.999)'}</p></div>
+<div class="eqbox"><div class="math"><i>dq</i>/<i>dτ</i> = <span class="coef">1.002</span> <i>p′</i><br><i>dp′</i>/<i>dτ</i> = <span class="coef">−1.000</span> sin <i>q</i></div><p class="src">${ko ? '진자 시험 데이터 · R² 0.998 (dq/dτ 0.998, dp′/dτ 0.999)' : 'Pendulum test data · R² 0.998 (dq/dτ 0.998, dp′/dτ 0.999)'}</p></div>
 </div>
 <figure style="margin:0"><div class="figure"><img src="${up}assets/research-equation.jpg" width="1280" height="560" alt="${ko ? '왼쪽은 이유를 말하지 않는 블랙박스 모델, 오른쪽은 항과 계수를 하나하나 확인할 수 있는 식별된 방정식' : 'Left: a black-box model with no stated reason. Right: identified equations whose terms and coefficients can be checked'}" loading="lazy"></div><figcaption class="fig-cap">${ko ? '쇼케이스 영상 장면. 블랙박스 모델과 식별된 방정식의 비교.' : 'Showcase video still: black-box model versus identified equations.'}</figcaption></figure>
 </div></section>
@@ -281,7 +281,7 @@ C.research = lang => {
 <section class="band"><div class="wrap split">
 <div>
 <p class="kicker">${ko ? '데이터가 적을 때 (Phase 2–3)' : 'When data is scarce (Phase 2–3)'}</p>
-<h2>${ko ? '실패 유형은 미리 진단할 수 있었습니다. 모든 시스템에 통하는 보강 방법은 없었습니다.' : 'Failure modes could be diagnosed in advance. No augmentation method worked for every system.'}</h2>
+<h2>${ko ? '실패 유형은 미리 진단할 수 있었습니다. 네 시스템에서 일관되게 우세한 선택법은 없었습니다.' : 'Failure modes could be diagnosed in advance. No selection method was consistently better across the four systems.'}</h2>
 <p class="lead" style="margin-top:18px">${ko ? '네 시스템 각각에서 같은 후보군과 선택 개수를 두고, 무작위 선택과 D-최적 선택으로 데이터를 보강해 비교했습니다. 네 시스템에서 일관되게 앞선 선택법은 없었고, 조건수 κ가 가장 큰 AEK 모델에서는 D-최적 선택이 수치적으로 불안정했습니다. Silverbox의 D-최적 실험에서는 예측 오차(NRMSE)가 0.1126에서 0.1411로 오히려 커졌습니다.' : 'Within each of four systems, data was augmented from the same pool and selection size by random and by D-optimal selection. No method was consistently better across the systems; for the AEK model, which has the largest condition number κ, D-optimal selection was numerically unstable. In the Silverbox D-optimal run, prediction error (NRMSE) rose from 0.1126 to 0.1411.'}</p>
 </div>
 <div>${benchTable(lang)}<p class="fig-cap">${ko ? '점수 양수 = 무작위 선택 10회 가운데 연구 점수(S_aligned)가 0보다 컸던 횟수. Silverbox는 실측 회로, 나머지는 시뮬레이션이며 AEK는 모델 시뮬레이션만 했습니다. 출처: 학술지 투고 원고의 결과.' : 'Positive score = runs out of ten random selections with study score S_aligned above zero. Silverbox is a measured circuit; the others are simulations, and AEK is model-only. Source: a manuscript submitted to a journal.'}</p></div>
@@ -297,7 +297,7 @@ C.research = lang => {
 <section class="band dark"><div class="wrap split">
 <div><p class="kicker">${ko ? '사업에서의 쓸모' : 'Why it matters for business'}</p><h2>${ko ? '도입 전에 “이 모델을 믿어도 되나”를 묻는 습관' : 'Asking “can we trust this model?” before adopting it'}</h2></div>
 <div class="prose"><p>${ko ? 'FI Labs는 이 연구에서 쓰는 질문을 기업 과제에도 그대로 씁니다. 무엇을 근거로 답하는지, 데이터가 부족하면 어디서 무너지는지, 그때 무엇을 더 모아야 하는지. 그래서 시제품 단계에서 성공 기준과 함께 실패 조건을 먼저 적어 둡니다.' : 'FI Labs brings the same questions to client work: what the answer rests on, where it breaks under data scarcity, and what to collect next. That is why prototypes start with failure conditions written next to the success criteria.'}</p>
-<p>${ko ? '고객 사례는 협의를 거쳐 정리되는 대로 이 페이지에 더하겠습니다.' : 'Client cases will be added here once agreed with clients.'}</p>
+<p>${ko ? '고객 사례 · 공개 예정' : 'Client cases · Coming soon'}</p>
 <div class="btns"><a class="btn pri" href="${href(lang, 'contact', d)}">${ko ? '프로젝트 문의' : 'Start a project'}</a></div></div>
 </div></section>`;
 };
@@ -352,7 +352,7 @@ C.insights = lang => {
 <h2 style="margin-top:0">${ko ? '데이터가 적을 때, 이 모델을 믿어도 될까' : 'When data is scarce, how far can you trust a model?'}</h2>
 <p class="meta">${ko ? '2026년 12월 · 이재현' : 'December 2026 · Jaehyun Lee'}</p><p class="lead" style="margin-top:12px">${ko ? '네 가지 물리 시스템 실험을 바탕으로, 데이터가 적을 때 모델을 검증하는 기준을 설명합니다.' : 'Drawing on experiments with four physical systems, this note sets out how to verify a model when data is scarce.'}</p>
 <p style="margin-top:24px">${ko ? '기업의 AI 과제는 대개 데이터가 넉넉하지 않은 곳에서 시작합니다. 시범 운영 몇 주치 기록, 담당자 몇 명의 판단, 한 시즌의 결과. 이때 모델이 그럴듯한 답을 낸다고 바로 믿으면, 나중에 왜 틀렸는지 설명할 수 없게 됩니다.' : 'Most corporate AI projects begin where data is thin: a few weeks of pilot logs, the judgment of a handful of people, one season’s results. Trusting a model just because its answer looks plausible leaves you unable to explain later why it went wrong.'}</p>
-<p>${ko ? 'PoP-AI Lab 연구에서 네 시스템을 비교했을 때 분명했던 것은 두 가지입니다. 첫째, 데이터가 부족할 때 어떤 식으로 무너질지는 미리 진단할 수 있었습니다. 둘째, 모든 경우에 통하는 데이터 보강 방법은 없었습니다. 같은 무작위 선택이 한 시스템에서는 10번 중 10번 점수를 올렸지만, 다른 시스템에서는 10번 중 2번에 그쳤습니다.' : 'Comparing four systems in the PoP-AI Lab work made two things clear. First, how identification would fail under scarce data could be diagnosed in advance. Second, no augmentation method worked everywhere: the same random selection raised the score ten times out of ten on one system and only two out of ten on another.'}</p>
+<p>${ko ? 'PoP-AI Lab 연구에서 네 시스템을 비교했을 때 분명했던 것은 두 가지입니다. 첫째, 데이터가 부족할 때 어떤 식으로 무너질지는 미리 진단할 수 있었습니다. 둘째, 네 시스템에서 일관되게 우세한 데이터 선택법은 없었습니다. 무작위 선택 10회 모두에서 연구 점수(S_aligned)가 양수였던 시스템이 있었던 반면, 10회 중 2회에 그친 시스템도 있었습니다.' : 'Comparing four systems in the PoP-AI Lab work made two things clear. First, how identification would fail under scarce data could be diagnosed in advance. Second, no selection method was consistently better across the four systems: random selection gave a positive study score (S_aligned) in all ten runs on one system but in only two of ten on another.'}</p>
 <h3>${ko ? '기업 과제에 옮기면' : 'Applied to company projects'}</h3>
 <ul>
 <li>${ko ? '시제품 전에 실패 조건을 적습니다. 무엇이 나오면 멈출지를 먼저 정합니다.' : 'Write failure conditions before the prototype: decide first what result would stop the work.'}</li>

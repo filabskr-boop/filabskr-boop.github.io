@@ -33,9 +33,9 @@
 <h2>블랙박스 대신, 확인할 수 있는 식</h2>
 <div class="prose" style="margin-top:18px">
 <p>SINDy(Sparse Identification of Nonlinear Dynamics)는 후보 항의 목록에서 데이터를 설명하는 데 꼭 필요한 항만 남겨 방정식을 찾는 기법입니다. 결과가 식이므로 어떤 항이 남았는지, 계수가 얼마인지를 알려진 물리 법칙과 직접 대조할 수 있습니다.</p>
-<p>진자 실험(Phase 1)에서는 학습한 잠재 변수 위에서 두 식을 찾았습니다. 후보 항 1 · p′ · sin q 가운데 각 식에 하나씩만 남았고, 시험 데이터 설명력은 R² 0.998입니다.</p>
+<p>진자 시뮬레이션(Phase 1)에서는 학습한 잠재 변수 위에서 두 식을 찾았습니다. 후보 항 1 · p′ · sin q 가운데 각 식에 하나씩만 남았고, 시험 데이터 설명력은 R² 0.998입니다.</p>
 </div>
-<div class="eq" style="margin-top:24px;box-shadow:none;border:1px solid var(--line)"><div class="math"><i>dq</i>/<i>dτ</i> = <span class="coef">1.002</span> <i>p′</i><br><i>dp′</i>/<i>dτ</i> = <span class="coef">−1.000</span> sin <i>q</i></div><p class="src">진자 시험 데이터 · R² 0.998 (dq/dτ 0.998, dp′/dτ 0.999)</p></div>
+<div class="eqbox"><div class="math"><i>dq</i>/<i>dτ</i> = <span class="coef">1.002</span> <i>p′</i><br><i>dp′</i>/<i>dτ</i> = <span class="coef">−1.000</span> sin <i>q</i></div><p class="src">진자 시험 데이터 · R² 0.998 (dq/dτ 0.998, dp′/dτ 0.999)</p></div>
 </div>
 <figure style="margin:0"><div class="figure"><img src="../assets/research-equation.jpg" width="1280" height="560" alt="왼쪽은 이유를 말하지 않는 블랙박스 모델, 오른쪽은 항과 계수를 하나하나 확인할 수 있는 식별된 방정식" loading="lazy"></div><figcaption class="fig-cap">쇼케이스 영상 장면. 블랙박스 모델과 식별된 방정식의 비교.</figcaption></figure>
 </div></section>
@@ -43,7 +43,7 @@
 <section class="band"><div class="wrap split">
 <div>
 <p class="kicker">데이터가 적을 때 (Phase 2–3)</p>
-<h2>실패 유형은 미리 진단할 수 있었습니다. 모든 시스템에 통하는 보강 방법은 없었습니다.</h2>
+<h2>실패 유형은 미리 진단할 수 있었습니다. 네 시스템에서 일관되게 우세한 선택법은 없었습니다.</h2>
 <p class="lead" style="margin-top:18px">네 시스템 각각에서 같은 후보군과 선택 개수를 두고, 무작위 선택과 D-최적 선택으로 데이터를 보강해 비교했습니다. 네 시스템에서 일관되게 앞선 선택법은 없었고, 조건수 κ가 가장 큰 AEK 모델에서는 D-최적 선택이 수치적으로 불안정했습니다. Silverbox의 D-최적 실험에서는 예측 오차(NRMSE)가 0.1126에서 0.1411로 오히려 커졌습니다.</p>
 </div>
 <div><div class="scroll"><table class="tbl"><thead><tr><th scope="col">시스템</th><th scope="col">종류</th><th scope="col" class="num">무작위 선택 점수 양수</th><th scope="col" class="num">조건수 κ</th></tr></thead><tbody><tr><td data-l="시스템"><b>Cart-Pole</b></td><td data-l="종류">시뮬레이션</td><td data-l="무작위 선택 점수 양수" class="num"><span class="dots" aria-hidden="true">●●●●●●●<span class="off">●●●</span></span> 7/10</td><td data-l="조건수 κ" class="num">25</td></tr><tr><td data-l="시스템"><b>Lorenz-63</b></td><td data-l="종류">혼돈계 시뮬레이션</td><td data-l="무작위 선택 점수 양수" class="num"><span class="dots" aria-hidden="true">●●●●●●●●●●<span class="off"></span></span> 10/10</td><td data-l="조건수 κ" class="num">82</td></tr><tr><td data-l="시스템"><b>Silverbox</b></td><td data-l="종류">실측 회로</td><td data-l="무작위 선택 점수 양수" class="num"><span class="dots" aria-hidden="true">●●●●●●●●●●<span class="off"></span></span> 10/10</td><td data-l="조건수 κ" class="num">3.8</td></tr><tr><td data-l="시스템"><b>AEK 모델</b></td><td data-l="종류">시뮬레이션 (모델만)</td><td data-l="무작위 선택 점수 양수" class="num"><span class="dots" aria-hidden="true">●●<span class="off">●●●●●●●●</span></span> 2/10</td><td data-l="조건수 κ" class="num warn">4.5 × 10⁴</td></tr></tbody></table></div><p class="fig-cap">점수 양수 = 무작위 선택 10회 가운데 연구 점수(S_aligned)가 0보다 컸던 횟수. Silverbox는 실측 회로, 나머지는 시뮬레이션이며 AEK는 모델 시뮬레이션만 했습니다. 출처: 학술지 투고 원고의 결과.</p></div>
@@ -59,7 +59,7 @@
 <section class="band dark"><div class="wrap split">
 <div><p class="kicker">사업에서의 쓸모</p><h2>도입 전에 “이 모델을 믿어도 되나”를 묻는 습관</h2></div>
 <div class="prose"><p>FI Labs는 이 연구에서 쓰는 질문을 기업 과제에도 그대로 씁니다. 무엇을 근거로 답하는지, 데이터가 부족하면 어디서 무너지는지, 그때 무엇을 더 모아야 하는지. 그래서 시제품 단계에서 성공 기준과 함께 실패 조건을 먼저 적어 둡니다.</p>
-<p>고객 사례는 협의를 거쳐 정리되는 대로 이 페이지에 더하겠습니다.</p>
+<p>고객 사례 · 공개 예정</p>
 <div class="btns"><a class="btn pri" href="../contact/index.html">프로젝트 문의</a></div></div>
 </div></section>
 </main>
