@@ -68,12 +68,13 @@ filabs-site/
 
 | 순서 | 섹션명 | 주요 요소 |
 |------|--------|-----------|
-| 1 | Hero | 회사명 "FILABS", 슬로건 "Future Intelligence Lab", 서비스 3종 태그라인, CTA 버튼("서비스 보기", "문의하기") |
-| 2 | 서비스 개요 | 3개 카드 (AI Strategy · Consulting · Software Development), 각 카드에 한 줄 설명 + 더보기 링크 |
-| 3 | 연구 소개 | PoP-AI Lab 한 단락 소개, 연구 페이지 링크 |
-| 4 | 대표 소개 | 이재현 연구소장 이름·직함·학력 2줄, 소개 페이지 링크 |
-| 5 | 문의 CTA | 이메일 주소 + 문의 페이지 링크 |
-| 6 | Footer | 회사명, 연락 이메일, 언어 전환 링크, 저작권 |
+| 1 | Hero | 회사 정의 한 문장, "FILABS" 로고, 슬로건 "Future Intelligence Lab", 정지 비주얼(브랜드 도형 또는 Blender 렌더). 궤적·파티클·애니메이션 없음 |
+| 2 | 하는 일 | 서비스 3종 번호 목록 (AI Strategy · Consulting · Software Development), 각 항목에 한 줄 설명 + 서비스 페이지 링크 |
+| 3 | 일하는 원칙 | 어두운 띠 한 섹션. 짧은 원칙 문장 나열. 데이터·수식·차트 없음 |
+| 4 | 연구 분야 | FI Labs 연구 분야 간략 소개(설명 가능한 AI 등), 연구 페이지 링크. 계수·수치·그림 없음 |
+| 5 | 연구소장 | 이재현 연구소장 이름·직함·학력 2줄, 소개 페이지 링크 |
+| 6 | 문의 CTA | 이메일 주소 + 문의 페이지 링크 |
+| 7 | Footer | 회사명, 연락 이메일, 언어 전환 링크, 저작권 |
 
 ### 2.2 서비스 (`/services/`)
 
@@ -91,10 +92,9 @@ filabs-site/
 | 순서 | 섹션명 | 주요 요소 |
 |------|--------|-----------|
 | 1 | 페이지 헤더 | 제목 "연구", 한 줄 소개 |
-| 2 | PoP-AI Lab 소개 | 프로젝트명, 발표 행사(연세 2026 AI Showcase), SINDy 방법론 설명 |
-| 3 | 방법론 상세 | 블랙박스 대신 항·계수 확인, 데이터 부족 시 실패 사전 진단 |
-| 4 | 실험 목록 | Cart-Pole, Lorenz-63, Silverbox, AEK(시뮬레이션 모델만) — 각 실험명·간략 설명 |
-| 5 | 범위 명시 | 연구 결과와 고객 성과를 직접 연결하지 않는다는 명시 문구 |
+| 2 | 연구 분야 | 설명 가능한 AI, 물리 시스템 방정식 학습 등 연구 방향을 짧은 글로 소개. 수식·표·차트 없음 |
+| 3 | 공개 연구 — PoP-AI Lab | 프로젝트명, 발표 행사(연세 2026 AI Showcase), SINDy 접근 방식(블랙박스 대신 방정식 구조 확인·데이터 부족 시 실패 사전 진단), 다룬 시스템(Cart-Pole · Lorenz-63 · Silverbox · AEK)을 짧은 글로만 요약. 계수 값·R² 수치·그림·영상 장면 없음. AEK 항목에 "(시뮬레이션 모델만)" 명시 |
+| 4 | 범위 명시 | 연구 결과와 고객 성과를 직접 연결하지 않는다는 명시 문구 |
 
 ### 2.4 연구소 소개 (`/about/`)
 
@@ -128,42 +128,47 @@ filabs-site/
 ### 3.1 디자인 원칙
 
 - **신뢰와 전문성**: 절제된 색상, 명확한 타이포그래피, 충분한 여백
-- **첫 화면의 강렬함**: Hero는 굵은 타이포그래피와 고대비로 임팩트. 애니메이션·글리터·렌즈 플레어 금지
+- **첫 화면의 강렬함**: Hero는 굵은 타이포그래피와 정지 비주얼(브랜드 도형 또는 Blender 렌더)로 임팩트. 궤적·파티클·렌즈 플레어·글리터 애니메이션 금지
+- **종이색 바탕 · 잉크색 텍스트**: 밝은 바탕이 기본. 어두운 띠는 원칙 섹션 등 한 곳에만 허용
+- **연구소 톤**: IBM Plex Mono 고정폭 라벨(번호·날짜·분류)로 연구소 느낌 부여. 코발트 강조색은 한 곳에만
 - **가독성 우선**: 콘텐츠 계층 명확, 불필요한 장식 배제
 
 ### 3.2 색상 토큰
 
 ```css
-/* 기본 팔레트 */
---color-bg:        #0a0e1a;   /* 짙은 네이비 — 메인 배경 */
---color-surface:   #111827;   /* 카드·섹션 배경 */
---color-border:    #1f2937;   /* 구분선 */
---color-text-primary:   #f9fafb;  /* 본문 주 텍스트 */
---color-text-secondary: #9ca3af;  /* 보조 텍스트 */
---color-accent:    #3b82f6;   /* 강조·링크·CTA (Blue-500) */
---color-accent-hover: #2563eb; /* 호버 상태 (Blue-600) */
---color-cta-text:  #ffffff;   /* CTA 버튼 텍스트 */
+/* 기본 팔레트 — 종이색 밝은 바탕 · 잉크색 텍스트 */
+--color-bg:        #f5f4f0;   /* 종이색 — 메인 배경 */
+--color-surface:   #edecea;   /* 카드·섹션 배경 */
+--color-surface-dark: #1a1a1a; /* 어두운 띠 (원칙 섹션 등 한 곳만) */
+--color-border:    #d6d4cf;   /* 구분선 */
+--color-text-primary:   #1a1a1a;  /* 본문 주 텍스트 (잉크색) */
+--color-text-secondary: #5a5750;  /* 보조 텍스트 */
+--color-text-on-dark:   #f5f4f0;  /* 어두운 띠 위 텍스트 */
+--color-accent:    #1a4fd6;   /* 강조·링크·CTA (코발트 — 한 곳만) */
+--color-accent-hover: #1340b8; /* 호버 상태 */
+--color-label:     #5a5750;   /* 고정폭 글꼴 라벨 색상 */
 ```
 
-> 명도 대비: `--color-text-primary` / `--color-bg` ≈ 15.3:1 (WCAG AA·AAA 충족)  
-> `--color-accent` / `--color-bg` ≈ 4.6:1 (WCAG AA 충족)
+> 명도 대비: `--color-text-primary` / `--color-bg` ≈ 14.5:1 (WCAG AA·AAA 충족)  
+> `--color-accent` / `--color-bg` ≈ 5.2:1 (WCAG AA 충족)
 
 ### 3.3 타이포그래피
 
 | 역할 | 한국어 | 영어 | 크기 | 굵기 |
 |------|--------|------|------|------|
-| 디스플레이 (Hero) | Noto Sans KR | Inter | clamp(2.5rem, 6vw, 5rem) | 700 |
-| H1 | Noto Sans KR | Inter | clamp(1.75rem, 4vw, 2.5rem) | 700 |
-| H2 | Noto Sans KR | Inter | clamp(1.25rem, 3vw, 1.75rem) | 600 |
-| H3 | Noto Sans KR | Inter | 1.125rem | 600 |
-| 본문 | Noto Sans KR | Inter | 1rem | 400 |
-| 소형 보조 | Noto Sans KR | Inter | 0.875rem | 400 |
+| 디스플레이 (Hero) | IBM Plex Sans KR | IBM Plex Sans | clamp(2.5rem, 6vw, 5rem) | 700 |
+| H1 | IBM Plex Sans KR | IBM Plex Sans | clamp(1.75rem, 4vw, 2.5rem) | 700 |
+| H2 | IBM Plex Sans KR | IBM Plex Sans | clamp(1.25rem, 3vw, 1.75rem) | 600 |
+| H3 | IBM Plex Sans KR | IBM Plex Sans | 1.125rem | 600 |
+| 본문 | IBM Plex Sans KR | IBM Plex Sans | 1rem | 400 |
+| 라벨 (번호·날짜·분류) | IBM Plex Mono | IBM Plex Mono | 0.75rem | 400 |
+| 소형 보조 | IBM Plex Sans KR | IBM Plex Sans | 0.875rem | 400 |
 
 **글꼴 로드 (CDN)**
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 ```
 
 ### 3.4 간격 시스템 (8px 그리드)
@@ -211,9 +216,9 @@ filabs-site/
 ### 4.2 Hero 섹션
 
 - 전체 뷰포트 높이(`min-height: 100svh`) 또는 최소 560px
-- 텍스트 레이어: 회사명(디스플레이 크기), 슬로건(H2), 서비스 태그라인(소형 보조), CTA 2개
-- 배경: 단색 또는 CSS 그라디언트 — 이미지 사용 시 `loading="lazy"` 금지(LCP 대상), 반드시 `fetchpriority="high"`
-- 애니메이션 금지 (`prefers-reduced-motion` 무관하게 플래시·파티클 미사용)
+- 텍스트 레이어: 회사 정의 한 문장(디스플레이 크기), 슬로건(H2), 서비스 3종 태그라인(소형 보조), CTA 2개
+- 비주얼: 정지 도형(브랜드 형태) 또는 Blender 렌더 이미지. 궤적·파티클·플레어 금지. 이미지 사용 시 `fetchpriority="high"`, `loading="lazy"` 금지(LCP 대상)
+- 애니메이션 전면 금지 (`prefers-reduced-motion` 설정 여부와 무관)
 
 ### 4.3 카드 컴포넌트
 
@@ -244,7 +249,7 @@ filabs-site/
   text-decoration: none;
   transition: background-color 0.2s ease;
 }
-.btn--primary  { background: var(--color-accent); color: var(--color-cta-text); }
+.btn--primary  { background: var(--color-accent); color: #ffffff; }
 .btn--secondary { background: transparent; border: 1px solid var(--color-accent); color: var(--color-accent); }
 
 @media (prefers-reduced-motion: reduce) {

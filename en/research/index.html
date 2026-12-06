@@ -4,69 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Research — FI Labs</title>
-<meta name="description" content="FI Labs is a technology company for AI strategy, consulting and custom AI software development.">
+<meta name="description" content="FI Labs is a Seoul-based technology lab for AI strategy, consulting and custom AI software.">
+<meta name="theme-color" content="#07090F">
 <link rel="alternate" hreflang="ko" href="../../research/index.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 </head>
-<body>
+<body class="p-research">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="wrap">
-<a class="brand" href="../../en/index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg><span>FI Labs</span></a>
-<a class="lang lang-m" href="../../research/index.html" hreflang="ko" lang="ko">한국어</a>
-<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav class="nav" id="nav" aria-label="Main"><a href="../../en/index.html">Home</a><a href="../../en/services/index.html">Services</a><a href="../../en/research/index.html" aria-current="page">Research</a><a href="../../en/about/index.html">About</a><a href="../../en/insights/index.html">Insights</a><a href="../../en/contact/index.html">Contact</a><a class="lang" href="../../research/index.html" hreflang="ko" lang="ko">한국어</a></nav>
+<a class="brand" href="../../en/index.html" aria-label="FI Labs Home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#3B6BFF"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="currentColor" opacity=".45"/></svg><span>FI Labs</span></a>
+<nav class="nav" id="nav" aria-label="Main"><a href="../../en/services/index.html">Services</a><a href="../../en/research/index.html" aria-current="page">Research</a><a href="../../en/about/index.html">Lab</a><a href="../../en/insights/index.html">Insights</a><a href="../../en/contact/index.html">Contact</a></nav>
+<a class="lang" href="../../research/index.html" hreflang="ko" lang="ko">KO</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav" data-open="Menu" data-close="Close">Menu</button>
 </div></header>
 <main id="main">
 
-<section class="band dark page-hero"><div class="wrap">
-<p class="kicker">PoP-AI Lab · Yonsei AI Showcase 2026</p>
-<h1>How much can limited data tell us about the equations of a physical system?</h1>
-<p class="lead" style="margin-top:20px">Real experiments rarely yield hundreds of clean trajectories; three to ten is common. This work asks what can and cannot be trusted under that condition.</p>
+<section class="phero"><div class="wrap">
+<p class="label"><span class="mono"></span>Research</p>
+<h1>Research for AI<br>that has to work.</h1>
+<p class="lead">Our research starts from one question: can this model be trusted in the field? The standards we set there are the ones we apply to client work.</p>
 </div></section>
-
-<section class="band white"><div class="wrap split">
-<div>
-<p class="kicker">Method</p>
-<h2>Equations you can check, not a black box</h2>
-<div class="prose" style="margin-top:18px">
-<p>SINDy (Sparse Identification of Nonlinear Dynamics) finds equations by keeping only the candidate terms the data actually needs. Because the result is an equation, the surviving terms and their coefficients can be compared directly with known physics.</p>
-<p>In the pendulum simulation (Phase 1) two equations were found on the learned latent variables. Of the candidate terms 1, p′ and sin q, exactly one survived in each, with test R² 0.998.</p>
-</div>
-<div class="eqbox"><div class="math"><i>dq</i>/<i>dτ</i> = <span class="coef">1.002</span> <i>p′</i><br><i>dp′</i>/<i>dτ</i> = <span class="coef">−1.000</span> sin <i>q</i></div><p class="src">Pendulum test data · R² 0.998 (dq/dτ 0.998, dp′/dτ 0.999)</p></div>
-</div>
-<figure style="margin:0"><div class="figure"><img src="../../assets/research-equation.jpg" width="1280" height="560" alt="Left: a black-box model with no stated reason. Right: identified equations whose terms and coefficients can be checked" loading="lazy"></div><figcaption class="fig-cap">Showcase video still: black-box model versus identified equations.</figcaption></figure>
+<section class="sec"><div class="wrap two">
+<div class="sec-head"><p class="label"><span class="mono">01</span>Areas</p><h2>Four research areas</h2></div>
+<ol class="areas"><li><span class="mono">R1</span><div><h3>Machine learning with scarce data</h3><p>How to tell what a model has learned, and how far to trust it, where data is limited.</p></div></li><li><span class="mono">R2</span><div><h3>Explainable AI</h3><p>Structures whose reasoning people can inspect, instead of models that only return answers.</p></div></li><li><span class="mono">R3</span><div><h3>AI agents & automation</h3><p>Designing tools that carry a company’s data and judgment and run inside real workflows.</p></div></li><li><span class="mono">R4</span><div><h3>Generative AI in industry</h3><p>How generative AI is used where taste matters, such as fashion and content.</p></div></li></ol>
 </div></section>
-
-<section class="band"><div class="wrap split">
-<div>
-<p class="kicker">When data is scarce (Phase 2–3)</p>
-<h2>Failure modes could be diagnosed in advance. No selection method was consistently better across the four systems.</h2>
-<p class="lead" style="margin-top:18px">Within each of four systems, data was augmented from the same pool and selection size by random and by D-optimal selection. No method was consistently better across the systems; for the AEK model, which has the largest condition number κ, D-optimal selection was numerically unstable. In the Silverbox D-optimal run, prediction error (NRMSE) rose from 0.1126 to 0.1411.</p>
-</div>
-<div><div class="scroll"><table class="tbl"><thead><tr><th scope="col">System</th><th scope="col">Type</th><th scope="col" class="num">Random selection, positive score</th><th scope="col" class="num">Condition no. κ</th></tr></thead><tbody><tr><td data-l="System"><b>Cart-Pole</b></td><td data-l="Type">simulation</td><td data-l="Random selection, positive score" class="num"><span class="dots" aria-hidden="true">●●●●●●●<span class="off">●●●</span></span> 7/10</td><td data-l="Condition no. κ" class="num">25</td></tr><tr><td data-l="System"><b>Lorenz-63</b></td><td data-l="Type">chaotic simulation</td><td data-l="Random selection, positive score" class="num"><span class="dots" aria-hidden="true">●●●●●●●●●●<span class="off"></span></span> 10/10</td><td data-l="Condition no. κ" class="num">82</td></tr><tr><td data-l="System"><b>Silverbox</b></td><td data-l="Type">measured circuit</td><td data-l="Random selection, positive score" class="num"><span class="dots" aria-hidden="true">●●●●●●●●●●<span class="off"></span></span> 10/10</td><td data-l="Condition no. κ" class="num">3.8</td></tr><tr><td data-l="System"><b>AEK model</b></td><td data-l="Type">simulation (model only)</td><td data-l="Random selection, positive score" class="num"><span class="dots" aria-hidden="true">●●<span class="off">●●●●●●●●</span></span> 2/10</td><td data-l="Condition no. κ" class="num warn">4.5 × 10⁴</td></tr></tbody></table></div><p class="fig-cap">Positive score = runs out of ten random selections with study score S_aligned above zero. Silverbox is a measured circuit; the others are simulations, and AEK is model-only. Source: a manuscript submitted to a journal.</p></div>
-</div>
-<div class="wrap" style="margin-top:40px"><figure style="margin:0"><div class="figure"><img src="../../assets/research-benchmarks.jpg" width="1280" height="560" alt="Comparison of augmentation results and condition numbers across four systems" loading="lazy"></div><figcaption class="fig-cap">Showcase video still: augmentation results and condition numbers per system.</figcaption></figure>
-<div class="limits"><h3>What these results do not show</h3><ul>
-<li>These are not client results; they are experiments from the showcase research project.</li>
-<li>Generalization beyond the stated conditions (pool size, selection size, ten seeds) was not tested.</li>
-<li>The self-balancing robot (AEK) shown in the showcase video is a concept for future work and has not been built.</li>
-</ul></div>
+<section class="sec soft"><div class="wrap two">
+<div class="sec-head"><p class="label"><span class="mono">02</span>Published work</p><h2>Research record</h2></div>
+<ul class="pubs"><li>
+<p class="mono meta">2026 · Yonsei AI Showcase · manuscript under submission</p>
+<h3>PoP-AI Lab — identifying the equations of physical systems from limited data</h3>
+<p>Explainable AI that returns equations whose every term and coefficient can be checked, instead of black-box predictions. Across four systems, including simulations and a measured circuit, the work examines whether failure under scarce data can be diagnosed in advance.</p>
+<p class="mono tags"><span>Explainable AI</span><span>Scarce data</span><span>SINDy</span></p>
+</li></ul>
 </div></section>
-
-<section class="band dark"><div class="wrap split">
-<div><p class="kicker">Why it matters for business</p><h2>Asking “can we trust this model?” before adopting it</h2></div>
-<div class="prose"><p>FI Labs brings the same questions to client work: what the answer rests on, where it breaks under data scarcity, and what to collect next. That is why prototypes start with failure conditions written next to the success criteria.</p>
-<p>Client cases · Coming soon</p>
-<div class="btns"><a class="btn pri" href="../../en/contact/index.html">Start a project</a></div></div>
+<section class="sec ink close"><div class="wrap">
+<h2>Research standards,<br>applied to your problem.</h2>
+<a class="btn" href="../../en/contact/index.html">Start a project<svg class="ar" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
 </div></section>
 </main>
-<footer class="ft band"><div class="wrap">
-<div><a class="brand" href="../../en/index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg><span>FI Labs</span></a><p style="margin-top:10px">Future Intelligence Lab · FILABS (에프아이랩스)</p><p><a href="mailto:filabs.kr@gmail.com">filabs.kr@gmail.com</a></p></div>
-<nav aria-label="Footer"><a href="../../en/index.html">Home</a><a href="../../en/services/index.html">Services</a><a href="../../en/research/index.html" aria-current="page">Research</a><a href="../../en/about/index.html">About</a><a href="../../en/insights/index.html">Insights</a><a href="../../en/contact/index.html">Contact</a><a href="../../hanjulkkuk/index.html">App: Hanjulkkuk</a><a href="../../research/index.html" hreflang="ko" lang="ko">한국어</a></nav>
-<p style="width:100%">© 2026 FILABS (에프아이랩스)</p>
+<footer class="ft"><div class="wrap">
+<div class="ft-top">
+<div class="ft-brand"><a class="brand" href="../../en/index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#3B6BFF"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="currentColor" opacity=".45"/></svg><span>FI Labs</span></a><p>Future Intelligence Lab</p></div>
+<nav class="ft-nav" aria-label="Footer"><a href="../../en/services/index.html">Services</a><a href="../../en/research/index.html" aria-current="page">Research</a><a href="../../en/about/index.html">Lab</a><a href="../../en/insights/index.html">Insights</a><a href="../../en/contact/index.html">Contact</a><a href="../../hanjulkkuk/index.html">App: Hanjulkkuk</a><a href="../../research/index.html" hreflang="ko" lang="ko">한국어</a></nav>
+<div class="ft-mail"><span class="mono">Contact</span><a href="mailto:filabs.kr@gmail.com">filabs.kr@gmail.com</a></div>
+</div>
+<div class="ft-bot"><span>© 2026 FILABS</span><span class="mono">Seoul · Est. 2026</span></div>
 </div></footer>
 <script src="../../assets/site.js"></script>
 </body>

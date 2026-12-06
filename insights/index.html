@@ -4,47 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>인사이트 — FI Labs</title>
-<meta name="description" content="FI Labs(에프아이랩스)는 AI 도입 전략, 컨설팅, 맞춤형 AI 소프트웨어 개발을 하는 기술 기업입니다.">
+<meta name="description" content="FI Labs(에프아이랩스)는 기업의 AI 도입 전략, 컨설팅, 맞춤형 AI 소프트웨어 개발을 하는 서울의 기술 연구소입니다.">
+<meta name="theme-color" content="#07090F">
 <link rel="alternate" hreflang="en" href="../en/insights/index.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 </head>
-<body>
+<body class="p-insights">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="hd"><div class="wrap">
-<a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg><span>FI Labs</span></a>
-<a class="lang lang-m" href="../en/insights/index.html" hreflang="en" lang="en">EN</a>
-<button class="menu" aria-expanded="false" aria-controls="nav">메뉴</button>
-<nav class="nav" id="nav" aria-label="주 메뉴"><a href="../index.html">홈</a><a href="../services/index.html">서비스</a><a href="../research/index.html">연구</a><a href="../about/index.html">연구소 소개</a><a href="../insights/index.html" aria-current="page">인사이트</a><a href="../contact/index.html">문의</a><a class="lang" href="../en/insights/index.html" hreflang="en" lang="en">EN</a></nav>
+<a class="brand" href="../index.html" aria-label="FI Labs 홈"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#3B6BFF"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="currentColor" opacity=".45"/></svg><span>FI Labs</span></a>
+<nav class="nav" id="nav" aria-label="주 메뉴"><a href="../services/index.html">서비스</a><a href="../research/index.html">연구</a><a href="../about/index.html">연구소</a><a href="../insights/index.html" aria-current="page">인사이트</a><a href="../contact/index.html">문의</a></nav>
+<a class="lang" href="../en/insights/index.html" hreflang="en" lang="en">EN</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav" data-open="메뉴" data-close="닫기">메뉴</button>
 </div></header>
 <main id="main">
 
-<section class="band dark page-hero"><div class="wrap">
-<p class="kicker">인사이트</p>
-<h1>연구에서 얻은 질문을<br>기업의 말로 옮깁니다.</h1>
+<section class="phero"><div class="wrap">
+<p class="label"><span class="mono"></span>인사이트</p>
+<h1>연구에서 얻은 질문을<br>사업의 언어로.</h1>
 </div></section>
-<section class="band white"><article class="wrap"><div class="prose">
-<p class="kicker">첫 글</p>
-<h2 style="margin-top:0">데이터가 적을 때, 이 모델을 믿어도 될까</h2>
-<p class="meta">2026년 12월 · 이재현</p><p class="lead" style="margin-top:12px">네 가지 물리 시스템 실험을 바탕으로, 데이터가 적을 때 모델을 검증하는 기준을 설명합니다.</p>
-<p style="margin-top:24px">기업의 AI 과제는 대개 데이터가 넉넉하지 않은 곳에서 시작합니다. 시범 운영 몇 주치 기록, 담당자 몇 명의 판단, 한 시즌의 결과. 이때 모델이 그럴듯한 답을 낸다고 바로 믿으면, 나중에 왜 틀렸는지 설명할 수 없게 됩니다.</p>
-<p>PoP-AI Lab 연구에서 네 시스템을 비교했을 때 분명했던 것은 두 가지입니다. 첫째, 데이터가 부족할 때 어떤 식으로 무너질지는 미리 진단할 수 있었습니다. 둘째, 네 시스템에서 일관되게 우세한 데이터 선택법은 없었습니다. 무작위 선택 10회 모두에서 연구 점수(S_aligned)가 양수였던 시스템이 있었던 반면, 10회 중 2회에 그친 시스템도 있었습니다.</p>
+<section class="sec"><article class="wrap prose">
+<p class="mono meta">2026.12 · 노트 · 이재현</p>
+<h2>데이터가 적을 때, 이 모델을 믿어도 될까</h2>
+<p class="lead">기업의 AI 과제는 대개 데이터가 넉넉하지 않은 곳에서 시작합니다. 그럴 때 무엇을 먼저 확인해야 하는지 정리했습니다.</p>
+<p>시범 운영 몇 주치 기록, 담당자 몇 명의 판단, 한 시즌의 결과. 기업의 AI 과제가 처음 손에 쥐는 데이터는 대개 이 정도입니다. 이때 모델이 그럴듯한 답을 낸다고 바로 믿으면, 나중에 왜 틀렸는지 설명할 수 없게 됩니다.</p>
+<p>연구에서 여러 시스템을 비교하며 분명해진 것은, 데이터가 부족할 때 모델이 어떤 식으로 무너질지는 미리 살펴볼 수 있다는 점, 그리고 모든 경우에 통하는 데이터 보강법은 없다는 점이었습니다. 같은 방법이 어떤 시스템에서는 잘 맞고, 다른 시스템에서는 거의 도움이 되지 않았습니다.</p>
 <h3>기업 과제에 옮기면</h3>
 <ul>
 <li>시제품 전에 실패 조건을 적습니다. 무엇이 나오면 멈출지를 먼저 정합니다.</li>
-<li>정확도 하나보다, 답의 근거를 확인할 수 있는 구조를 고릅니다.</li>
-<li>데이터를 더 모으기 전에, 어떤 데이터가 진단을 바꾸는지 봅니다.</li>
+<li>정확도 숫자 하나보다, 답의 근거를 확인할 수 있는 구조를 고릅니다.</li>
+<li>데이터를 더 모으기 전에, 어떤 데이터가 판단을 바꾸는지부터 봅니다.</li>
 </ul>
-<p>다음 글부터는 실제 도입 과정에서 이 질문들이 어떻게 쓰이는지 다룹니다.</p>
-<div class="btns"><a class="btn sec" href="../research/index.html">연구 보기</a><a class="btn pri" href="../contact/index.html">이 주제로 이야기하기</a></div>
-</div></article></section>
+<p class="end"><a class="more" href="../contact/index.html">이 주제로 이야기하기<svg class="ar" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
+</article></section>
 </main>
-<footer class="ft band"><div class="wrap">
-<div><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg><span>FI Labs</span></a><p style="margin-top:10px">Future Intelligence Lab · FILABS (에프아이랩스)</p><p><a href="mailto:filabs.kr@gmail.com">filabs.kr@gmail.com</a></p></div>
-<nav aria-label="바닥 메뉴"><a href="../index.html">홈</a><a href="../services/index.html">서비스</a><a href="../research/index.html">연구</a><a href="../about/index.html">연구소 소개</a><a href="../insights/index.html" aria-current="page">인사이트</a><a href="../contact/index.html">문의</a><a href="../hanjulkkuk/index.html">앱: 한줄꾹</a><a href="../en/insights/index.html" hreflang="en" lang="en">EN</a></nav>
-<p style="width:100%">© 2026 FILABS (에프아이랩스)</p>
+<footer class="ft"><div class="wrap">
+<div class="ft-top">
+<div class="ft-brand"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#3B6BFF"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="currentColor" opacity=".45"/></svg><span>FI Labs</span></a><p>Future Intelligence Lab</p></div>
+<nav class="ft-nav" aria-label="바닥 메뉴"><a href="../services/index.html">서비스</a><a href="../research/index.html">연구</a><a href="../about/index.html">연구소</a><a href="../insights/index.html" aria-current="page">인사이트</a><a href="../contact/index.html">문의</a><a href="../hanjulkkuk/index.html">앱: 한줄꾹</a><a href="../en/insights/index.html" hreflang="en" lang="en">English</a></nav>
+<div class="ft-mail"><span class="mono">문의</span><a href="mailto:filabs.kr@gmail.com">filabs.kr@gmail.com</a></div>
+</div>
+<div class="ft-bot"><span>© 2026 FILABS (에프아이랩스)</span><span class="mono">서울 · Est. 2026</span></div>
 </div></footer>
 <script src="../assets/site.js"></script>
 </body>

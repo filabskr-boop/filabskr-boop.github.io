@@ -4,47 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Insights — FI Labs</title>
-<meta name="description" content="FI Labs is a technology company for AI strategy, consulting and custom AI software development.">
+<meta name="description" content="FI Labs is a Seoul-based technology lab for AI strategy, consulting and custom AI software.">
+<meta name="theme-color" content="#07090F">
 <link rel="alternate" hreflang="ko" href="../../insights/index.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 </head>
-<body>
+<body class="p-insights">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="wrap">
-<a class="brand" href="../../en/index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg><span>FI Labs</span></a>
-<a class="lang lang-m" href="../../insights/index.html" hreflang="ko" lang="ko">한국어</a>
-<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav class="nav" id="nav" aria-label="Main"><a href="../../en/index.html">Home</a><a href="../../en/services/index.html">Services</a><a href="../../en/research/index.html">Research</a><a href="../../en/about/index.html">About</a><a href="../../en/insights/index.html" aria-current="page">Insights</a><a href="../../en/contact/index.html">Contact</a><a class="lang" href="../../insights/index.html" hreflang="ko" lang="ko">한국어</a></nav>
+<a class="brand" href="../../en/index.html" aria-label="FI Labs Home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#3B6BFF"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="currentColor" opacity=".45"/></svg><span>FI Labs</span></a>
+<nav class="nav" id="nav" aria-label="Main"><a href="../../en/services/index.html">Services</a><a href="../../en/research/index.html">Research</a><a href="../../en/about/index.html">Lab</a><a href="../../en/insights/index.html" aria-current="page">Insights</a><a href="../../en/contact/index.html">Contact</a></nav>
+<a class="lang" href="../../insights/index.html" hreflang="ko" lang="ko">KO</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav" data-open="Menu" data-close="Close">Menu</button>
 </div></header>
 <main id="main">
 
-<section class="band dark page-hero"><div class="wrap">
-<p class="kicker">Insights</p>
-<h1>Questions from research, in the language of business.</h1>
+<section class="phero"><div class="wrap">
+<p class="label"><span class="mono"></span>Insights</p>
+<h1>Questions from research,<br>in the language of business.</h1>
 </div></section>
-<section class="band white"><article class="wrap"><div class="prose">
-<p class="kicker">First note</p>
-<h2 style="margin-top:0">When data is scarce, how far can you trust a model?</h2>
-<p class="meta">December 2026 · Jaehyun Lee</p><p class="lead" style="margin-top:12px">Drawing on experiments with four physical systems, this note sets out how to verify a model when data is scarce.</p>
-<p style="margin-top:24px">Most corporate AI projects begin where data is thin: a few weeks of pilot logs, the judgment of a handful of people, one season’s results. Trusting a model just because its answer looks plausible leaves you unable to explain later why it went wrong.</p>
-<p>Comparing four systems in the PoP-AI Lab work made two things clear. First, how identification would fail under scarce data could be diagnosed in advance. Second, no selection method was consistently better across the four systems: random selection gave a positive study score (S_aligned) in all ten runs on one system but in only two of ten on another.</p>
+<section class="sec"><article class="wrap prose">
+<p class="mono meta">2026.12 · Note · Jaehyun Lee</p>
+<h2>When data is scarce, how far can you trust a model?</h2>
+<p class="lead">Most corporate AI projects begin where data is thin. Here is what to check first when that is the case.</p>
+<p>A few weeks of pilot logs, the judgment of a handful of people, one season’s results: that is usually all the data a corporate AI project starts with. Trusting a model just because its answer looks plausible leaves you unable to explain later why it went wrong.</p>
+<p>Comparing several systems in our research made two things clear: how a model will fail under scarce data can be examined in advance, and no single way of adding data works everywhere. The same method suited one system and barely helped another.</p>
 <h3>Applied to company projects</h3>
 <ul>
 <li>Write failure conditions before the prototype: decide first what result would stop the work.</li>
 <li>Prefer structures whose answers can be traced to evidence over a single accuracy number.</li>
-<li>Before collecting more data, check which data would actually change the diagnosis.</li>
+<li>Before collecting more data, check which data would actually change the decision.</li>
 </ul>
-<p>Upcoming notes will show how these questions are used in real adoption work.</p>
-<div class="btns"><a class="btn sec" href="../../en/research/index.html">See the research</a><a class="btn pri" href="../../en/contact/index.html">Talk about this</a></div>
-</div></article></section>
+<p class="end"><a class="more" href="../../en/contact/index.html">Talk to us about this<svg class="ar" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
+</article></section>
 </main>
-<footer class="ft band"><div class="wrap">
-<div><a class="brand" href="../../en/index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#2F5BEA"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="#BFC8D8"/></svg><span>FI Labs</span></a><p style="margin-top:10px">Future Intelligence Lab · FILABS (에프아이랩스)</p><p><a href="mailto:filabs.kr@gmail.com">filabs.kr@gmail.com</a></p></div>
-<nav aria-label="Footer"><a href="../../en/index.html">Home</a><a href="../../en/services/index.html">Services</a><a href="../../en/research/index.html">Research</a><a href="../../en/about/index.html">About</a><a href="../../en/insights/index.html" aria-current="page">Insights</a><a href="../../en/contact/index.html">Contact</a><a href="../../hanjulkkuk/index.html">App: Hanjulkkuk</a><a href="../../insights/index.html" hreflang="ko" lang="ko">한국어</a></nav>
-<p style="width:100%">© 2026 FILABS (에프아이랩스)</p>
+<footer class="ft"><div class="wrap">
+<div class="ft-top">
+<div class="ft-brand"><a class="brand" href="../../en/index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 14 33 3v6.5L5 20.5z" fill="currentColor"/><path d="M5 23.5 17.5 18.6v11.6L5 35.1z" fill="currentColor"/><path d="M20.5 17.4 33 12.5v4.8l-12.5 4.9z" fill="#3B6BFF"/><path d="M20.5 25 33 20.1v13.6L20.5 38.6z" fill="currentColor" opacity=".45"/></svg><span>FI Labs</span></a><p>Future Intelligence Lab</p></div>
+<nav class="ft-nav" aria-label="Footer"><a href="../../en/services/index.html">Services</a><a href="../../en/research/index.html">Research</a><a href="../../en/about/index.html">Lab</a><a href="../../en/insights/index.html" aria-current="page">Insights</a><a href="../../en/contact/index.html">Contact</a><a href="../../hanjulkkuk/index.html">App: Hanjulkkuk</a><a href="../../insights/index.html" hreflang="ko" lang="ko">한국어</a></nav>
+<div class="ft-mail"><span class="mono">Contact</span><a href="mailto:filabs.kr@gmail.com">filabs.kr@gmail.com</a></div>
+</div>
+<div class="ft-bot"><span>© 2026 FILABS</span><span class="mono">Seoul · Est. 2026</span></div>
 </div></footer>
 <script src="../../assets/site.js"></script>
 </body>
