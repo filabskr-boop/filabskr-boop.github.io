@@ -13,6 +13,9 @@
       set(open);
       if (open) { const a = hd.querySelector('.nav a'); if (a) a.focus(); }
     });
+    hd.addEventListener('focusout', e => {
+      if (hd.classList.contains('open') && !hd.contains(e.relatedTarget)) set(false);
+    });
     hd.addEventListener('keydown', e => {
       if (e.key === 'Escape' && hd.classList.contains('open')) { set(false); menu.focus(); }
     });
@@ -26,7 +29,7 @@
         await navigator.clipboard.writeText(b.dataset.copy);
         if (out) out.textContent = b.dataset.ok;
       } catch (e) {
-        if (out) out.textContent = b.dataset.copy;
+        if (out) out.textContent = b.dataset.fail || b.dataset.copy;
       }
     });
   }

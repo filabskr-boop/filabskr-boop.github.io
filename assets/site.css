@@ -215,7 +215,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .steps li:nth-child(3){padding-left:0;border-left:0}
 }
 @media (max-width:900px){
-  .nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:8px var(--pad) 20px}
+  .nav{display:none;position:absolute;top:68px;left:0;right:0;max-height:calc(100svh - 68px);overflow-y:auto;flex-direction:column;gap:0;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:8px var(--pad) 20px}
   .nav a{padding:14px 0;font-size:18px;border-bottom:1px solid var(--line);color:var(--ink)}
   .hd.open .nav{display:flex}
   .hd.on-dark.open{background:var(--night)}

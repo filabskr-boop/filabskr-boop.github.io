@@ -14,6 +14,7 @@
 <meta property="og:description" content="Notes from FI Labs research and projects.">
 <meta property="og:image" content="../../assets/img/og-en.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FI Labs logo sculpture with the line: From AI research to working software.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -42,14 +43,14 @@
 <section class="sec"><article class="wrap prose">
 <p class="mono meta">2026.12 · Note · Jaehyun Lee</p>
 <h2>When data is scarce, how far can you trust a model?</h2>
-<p class="lead">Most corporate AI projects begin where data is thin. Here is what to check first when that is the case.</p>
+<p class="lead">Many corporate AI projects begin where data is thin. Here is what to check first when that is the case.</p>
 <p>A few weeks of pilot logs, the judgment of a handful of people, one season’s results: that is usually all the data a corporate AI project starts with. Trusting a model just because its answer looks plausible leaves you unable to explain later why it went wrong.</p>
-<p>Comparing several systems in our research made two things clear: how a model will fail under scarce data can be examined in advance, and no single way of adding data works everywhere. The same method suited one system and barely helped another.</p>
-<h3>Applied to company projects</h3>
+<p>In our research comparing several systems, two things stood out: how a model will fail under scarce data can be examined in advance, and no single way of adding data works everywhere. The same method suited one system and barely helped another.</p>
+<h3>Before you build a prototype</h3>
 <ul>
-<li>Write failure conditions before the prototype: decide first what result would stop the work.</li>
-<li>Prefer structures whose answers can be traced to evidence over a single accuracy number.</li>
-<li>Before collecting more data, check which data would actually change the decision.</li>
+<li>Decide which test results would make you stop.</li>
+<li>Look at the evidence behind the model’s answers, not just a single accuracy number.</li>
+<li>Before collecting more data, check which data would actually change your decision.</li>
 </ul>
 <p class="end"><a class="more" href="../../en/contact/index.html">Talk to us about this<svg class="ar" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
 </article></section>

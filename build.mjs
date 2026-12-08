@@ -23,7 +23,7 @@ const SITE = {
   director: { ko: '이재현', en: 'Jaehyun Lee' },
   creds: {
     ko: ['공학박사', '연세대학교 인공지능대학원', 'KAIST Professional MBA'],
-    en: ['Ph.D. in Engineering', 'Graduate School of AI, Yonsei University', 'KAIST Professional MBA'],
+    en: ['Ph.D. in Engineering', 'Graduate School of Artificial Intelligence, Yonsei University', 'KAIST Professional MBA'],
   },
 };
 
@@ -33,7 +33,7 @@ const T = {
   ko: {
     other: 'en', otherLabel: 'EN', menu: '메뉴', close: '닫기',
     nav: { '': '홈', services: '서비스', research: '연구', about: '연구소', insights: '인사이트', contact: '문의' },
-    skip: '본문으로 건너뛰기', copy: '주소 복사', copied: '복사했습니다',
+    skip: '본문으로 건너뛰기', copy: '주소 복사', copied: '복사했습니다', copyFail: '복사하지 못했습니다. 주소를 선택해 복사해 주세요.',
     title: { '': 'FI Labs — AI 전환을 연구하고 만드는 기술 연구소', services: '서비스 — FI Labs', research: '연구 — FI Labs', about: '연구소 — FI Labs', insights: '인사이트 — FI Labs', contact: '문의 — FI Labs' },
     desc: {
       '': 'FI Labs(에프아이랩스)는 기업의 AI 도입 전략, 컨설팅, 맞춤형 AI 소프트웨어 개발을 하는 서울의 기술 연구소입니다.',
@@ -49,12 +49,12 @@ const T = {
   en: {
     other: 'ko', otherLabel: 'KO', menu: 'Menu', close: 'Close',
     nav: { '': 'Home', services: 'Services', research: 'Research', about: 'Lab', insights: 'Insights', contact: 'Contact' },
-    skip: 'Skip to content', copy: 'Copy address', copied: 'Copied',
+    skip: 'Skip to content', copy: 'Copy address', copied: 'Copied', copyFail: 'Copy failed. Select and copy the address.',
     title: { '': 'FI Labs — A technology lab for AI transformation', services: 'Services — FI Labs', research: 'Research — FI Labs', about: 'The Lab — FI Labs', insights: 'Insights — FI Labs', contact: 'Contact — FI Labs' },
     desc: {
       '': 'FI Labs is a Seoul-based technology lab for AI strategy, consulting and custom AI software.',
       services: 'AI adoption strategy, transformation and commercialization consulting, and custom AI software development.',
-      research: 'Published research and research areas at FI Labs.',
+      research: 'FI Labs research projects, their current status, and our research areas.',
       about: 'How FI Labs works, and who leads the lab.',
       insights: 'Notes from FI Labs research and projects.',
       contact: 'Start a project with FI Labs: filabs.kr@gmail.com',
@@ -93,6 +93,7 @@ function headMeta(lang, page, up, other) {
   out.push(`<meta property="og:description" content="${t.desc[page]}">`);
   out.push(`<meta property="og:image" content="${img}">`);
   out.push(`<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`);
+  out.push(`<meta property="og:image:alt" content="${lang === 'ko' ? 'FI Labs 로고 조형물과 문구: AI 전환을 연구하고, 설계하고, 직접 만듭니다.' : 'FI Labs logo sculpture with the line: From AI research to working software.'}">`);
   out.push(`<meta name="twitter:card" content="summary_large_image">`);
   return out.join('\n');
 }
@@ -101,7 +102,6 @@ function orgLd(lang) {
     '@context': 'https://schema.org', '@type': 'Organization',
     name: 'FI Labs', alternateName: ['FILABS', '에프아이랩스'],
     email: SITE.email, description: T[lang].desc[''],
-    founder: { '@type': 'Person', name: SITE.director[lang] },
   };
   if (BASE) { o.url = BASE + '/'; o.logo = BASE + '/assets/apple-touch-icon.png'; }
   return `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
@@ -161,7 +161,7 @@ ${body}
 const lab = (n, s) => `<p class="label"><span class="mono">${n}</span>${s}</p>`;
 const mailBtns = lang => {
   const t = T[lang];
-  return `<div class="mailrow"><a class="mail" href="mailto:${SITE.email}">${SITE.email}</a><button class="copy" type="button" data-copy="${SITE.email}" data-ok="${t.copied}">${t.copy}</button><span class="copied" aria-live="polite"></span></div>`;
+  return `<div class="mailrow"><a class="mail" href="mailto:${SITE.email}">${SITE.email}</a><button class="copy" type="button" data-copy="${SITE.email}" data-ok="${t.copied}" data-fail="${t.copyFail}">${t.copy}</button><span class="copied" aria-live="polite"></span></div>`;
 };
 
 /* 공통 내용 */
@@ -169,12 +169,12 @@ const PRACTICE = {
   ko: [
     ['01', 'AI Strategy', 'AI 도입 전략', '어떤 업무에 AI를 붙일지, 무엇으로 성과를 잴지, 어떤 순서로 갈지를 정합니다. 기술의 가능성보다 사업의 우선순위에서 출발합니다.', ['업무 · 데이터 진단', '과제 우선순위와 판단 기준', '단계별 실행 계획']],
     ['02', 'Consulting', '전환 · 사업화 컨설팅', '디지털 전환, 기술사업화, 프로젝트 관리를 실제 조직과 일정에 맞춰 설계하고 끝까지 함께 운영합니다.', ['현황 진단과 과제 정의', '전환 · 사업화 로드맵', '프로젝트 운영 체계']],
-    ['03', 'Software Development', '맞춤형 AI 소프트웨어', '회사의 자료와 판단 기준을 담은 AI 소프트웨어와 업무 자동화를 설계하고 직접 만듭니다. 패션을 비롯한 여러 산업에서 일합니다.', ['요구 · 사양 정의', '시제품과 시험 기록', '배포 · 운영 가능한 소프트웨어']],
+    ['03', 'Software Development', '맞춤형 AI 소프트웨어', '회사의 자료와 판단 기준을 담은 AI 소프트웨어와 업무 자동화를 설계하고 직접 만듭니다. 패션을 비롯한 여러 분야의 업무를 대상으로 합니다.', ['요구 · 사양 정의', '시제품과 시험 기록', '배포 · 운영 가능한 소프트웨어']],
   ],
   en: [
-    ['01', 'AI Strategy', 'AI adoption strategy', 'We decide which work AI should touch, how impact will be measured and in what order to proceed, starting from business priorities rather than technical possibility.', ['Workflow and data diagnosis', 'Priorities and decision criteria', 'Staged execution plan']],
-    ['02', 'Consulting', 'Transformation & commercialization', 'We design digital transformation, technology commercialization and project management around your real organization and timeline, and run them with you to the end.', ['Diagnosis and problem definition', 'Transformation roadmap', 'Project operating model']],
-    ['03', 'Software Development', 'Custom AI software', 'We design and build AI software and automation that carry your own data and judgment, across industries including fashion.', ['Requirements and specification', 'Prototype with test records', 'Production-ready software']],
+    ['01', 'AI Strategy', 'AI adoption strategy', 'We help you choose which workflows to prioritize for AI, how to measure results and in what order to proceed, starting from business priorities rather than technical possibility.', ['Workflow and data assessment', 'Priorities and decision criteria', 'Phased implementation plan']],
+    ['02', 'Consulting', 'Transformation & commercialization', 'We design digital transformation, technology commercialization and project management around your organization and timeline, and help run them through delivery.', ['Diagnosis and problem definition', 'Transformation and commercialization roadmap', 'Project operating model']],
+    ['03', 'Software Development', 'Custom AI software', 'We design and build AI software and workflow automation around your own data and decision criteria, for fields including fashion.', ['Requirements and specifications', 'Prototype and test results', 'Production-ready software']],
   ],
 };
 
@@ -185,9 +185,9 @@ const PRINCIPLES = {
     ['돌아가는 것을 넘깁니다', '보고서에서 멈추지 않습니다. 현장에서 쓰이고, 쓰면서 고칠 수 있는 소프트웨어로 마무리합니다.'],
   ],
   en: [
-    ['Decide on evidence', 'We record what was tested and what each decision rested on, and choose the next step together from that record.'],
-    ['Test small, scale what works', 'We verify on real data at the smallest useful scope first, and widen only what passes.'],
-    ['Hand over what runs', 'We do not stop at a report. Work ends as software that is used in the field and can be improved in use.'],
+    ['Base decisions on evidence', 'We record what was tested and what each decision rested on, and choose the next step together from that record.'],
+    ['Test small, scale what works', 'We start with a small pilot on real data and expand only what meets the agreed criteria.'],
+    ['Deliver working software', 'We do not stop at a report. Each engagement ends with software your team uses and can keep improving.'],
   ],
 };
 
@@ -200,8 +200,8 @@ const AREAS = {
   ],
   en: [
     ['Machine learning with scarce data', 'How to tell what a model has learned, and how far to trust it, where data is limited.'],
-    ['Explainable AI', 'Structures whose reasoning people can inspect, instead of models that only return answers.'],
-    ['AI agents & automation', 'Designing tools that carry a company’s data and judgment and run inside real workflows.'],
+    ['Explainable AI', 'Methods that let people inspect the evidence behind a model’s output, instead of models that only return answers.'],
+    ['AI agents & automation', 'Tools that use company data and decision criteria within existing workflows.'],
     ['Generative AI in industry', 'How generative AI is used where taste matters, such as fashion and content.'],
   ],
 };
@@ -223,15 +223,15 @@ C.home = lang => {
 <picture class="hero-img"><source media="(max-width:720px)" srcset="assets/img/mark-m.webp" type="image/webp"><source srcset="assets/img/mark.webp" type="image/webp"><img src="assets/img/mark.jpg" alt="" width="2400" height="1350" fetchpriority="high"></picture>
 <div class="wrap hero-in">
 <p class="eyebrow mono">FI Labs — Future Intelligence Lab</p>
-<h1 id="h1">${ko ? 'AI 전환을 연구하고,<br>설계하고, 직접 만듭니다.' : 'We research,<br>design and build<br>AI transformation.'}</h1>
-<p class="hero-lead">${ko ? 'FI Labs는 기업이 AI를 어디에, 어떻게 쓸지 정하고 그 답을 실제로 돌아가는 소프트웨어로 만드는 기술 연구소입니다.' : 'FI Labs is a technology lab that helps companies decide where and how to use AI, then builds the answer as software that runs.'}</p>
+<h1 id="h1">${ko ? 'AI 전환을 연구하고, <br>설계하고, 직접 만듭니다.' : 'From AI research <br>to working <br>software.'}</h1>
+<p class="hero-lead">${ko ? 'FI Labs는 기업이 AI를 어디에, 어떻게 쓸지 정하고 그 답을 실제로 돌아가는 소프트웨어로 만드는 기술 연구소입니다.' : 'FI Labs is a technology lab. We help companies decide where and how to use AI, then build the software that puts it to work.'}</p>
 <div class="cta"><a class="btn" href="${H('contact')}">${ko ? '프로젝트 문의' : 'Start a project'}${ARROW}</a><a class="btn ghost" href="${H('services')}">${ko ? '서비스 보기' : 'Our services'}</a></div>
 </div>
 <div class="wrap hero-index"><ol>${PRACTICE[lang].map(([n, en, h]) => `<li><a href="${H('services')}#${en.toLowerCase().replace(/\s+/g, '-')}"><span class="mono">${n}</span><b>${en}</b><span>${h}</span></a></li>`).join('')}</ol></div>
 </section>
 
 <section class="sec" aria-labelledby="s-what"><div class="wrap">
-<div class="sec-head">${lab('01', ko ? '하는 일' : 'What we do')}<h2 id="s-what">${ko ? '전략에서 멈추지 않고,<br>현장에서 돌아가는 것까지.' : 'Not just strategy.<br>All the way to what runs.'}</h2></div>
+<div class="sec-head">${lab('01', ko ? '하는 일' : 'What we do')}<h2 id="s-what">${ko ? '전략에서 멈추지 않고, <br>현장에서 돌아가는 것까지.' : 'From AI strategy <br>to working software.'}</h2></div>
 <div class="rows">${PRACTICE[lang].map(([n, en, h, p, li]) => `<article class="row"><p class="mono n">${n}</p><div class="rt"><p class="mono en">${en}</p><h3>${h}</h3></div><p class="rp">${p}</p><ul class="rl">${li.map(x => `<li>${x}</li>`).join('')}</ul></article>`).join('')}</div>
 <a class="more" href="${H('services')}">${ko ? '서비스 자세히 보기' : 'More on our services'}${ARROW}</a>
 </div></section>
@@ -242,7 +242,7 @@ C.home = lang => {
 </div></section>
 
 <section class="sec" aria-labelledby="s-res"><div class="wrap two">
-<div class="sec-head">${lab('03', ko ? '연구' : 'Research')}<h2 id="s-res">${ko ? '현장에 쓰일 AI를 연구합니다.' : 'Research for AI that has to work in the field.'}</h2><p class="lead">${ko ? '연구에서 세운 검증 기준을 고객의 과제에 그대로 씁니다. 그래서 무엇이 되는지만큼 무엇이 아직 안 되는지도 분명히 말씀드립니다.' : 'The verification standards we set in research are the ones we apply to client work, so we are as clear about what does not work yet as about what does.'}</p><a class="more" href="${H('research')}">${ko ? '연구 분야 보기' : 'Research areas'}${ARROW}</a></div>
+<div class="sec-head">${lab('03', ko ? '연구' : 'Research')}<h2 id="s-res">${ko ? '현장에 쓰일 AI를 연구합니다.' : 'Evaluating AI for real-world use.'}</h2><p class="lead">${ko ? '연구에서 쓰는 검증 기준을 기업의 과제에도 똑같이 적용합니다. 무엇이 되는지만큼 무엇이 아직 안 되는지도 분명히 말씀드립니다.' : 'We apply the same verification standards to company projects that we use in research, and we are as clear about what does not work yet as about what does.'}</p><a class="more" href="${H('research')}">${ko ? '연구 분야 보기' : 'Research areas'}${ARROW}</a></div>
 <ol class="areas">${AREAS[lang].map(([h, p], i) => `<li><span class="mono">R${i + 1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol>
 </div></section>
 
@@ -253,7 +253,7 @@ C.home = lang => {
 
 <section class="sec" aria-labelledby="s-lead"><div class="wrap two">
 <div class="sec-head">${lab('05', ko ? '연구소장' : 'Lab Director')}<h2 id="s-lead">${SITE.director[lang]}<span class="sub">${ko ? 'Jaehyun Lee' : '이재현'}</span></h2></div>
-<div><p class="lead">${ko ? 'AI가 무엇을 근거로 답하는지 검증하는 연구를 해 왔고, 그 기준을 경영의 언어로 옮겨 기업의 AI 도입과 소프트웨어 구현에 씁니다.' : 'His research is on verifying what AI bases its answers on. He carries that standard, in the language of management, into how companies adopt AI and build software.'}</p>
+<div><p class="lead">${ko ? 'FI Labs의 연구와 프로젝트를 이끕니다.' : 'Leads research and projects at FI Labs.'}</p>
 <ul class="creds">${SITE.creds[lang].map(c => `<li>${c}</li>`).join('')}</ul></div>
 </div></section>
 
@@ -274,9 +274,9 @@ C.services = lang => {
     ['연구나 기술을 사업으로 옮길 길을 찾을 때', '여러 팀과 협력사가 얽힌 프로젝트에 질서가 필요할 때'],
     ['반복 업무를 줄이고 싶은데 맞는 기성 도구가 없을 때', '회사의 자료와 판단 기준을 담은 AI 도구가 필요할 때'],
   ] : [
-    ['Everyone says “use AI” but nobody has decided where to start', 'You bought AI tools but cannot say what changed'],
+    ['Everyone says “use AI” but nobody has decided where to start', 'You’ve introduced AI tools but can’t yet measure their impact'],
     ['You need a path from research or technology to business', 'A project spanning teams and partners needs structure'],
-    ['Repetitive work should shrink but no off-the-shelf tool fits', 'You need an AI tool that carries your own data and judgment'],
+    ['You want to automate repetitive work, but no off-the-shelf tool fits', 'You need a tool that uses your data and follows your decision criteria'],
   ];
   const STEPS = ko ? [
     ['진단', '업무와 데이터를 함께 보고, AI가 맞는 자리와 맞지 않는 자리를 나눕니다.'],
@@ -287,13 +287,13 @@ C.services = lang => {
     ['Diagnose', 'Look at the work and data together; separate where AI fits from where it does not.'],
     ['Define', 'Before testing, agree what success means and when to stop.'],
     ['Prototype', 'Build the smallest version, test on real data and share results as they are.'],
-    ['Build & run', 'Ship only what passed, and hand it over so it can be improved in use.'],
+    ['Deploy & hand over', 'Deploy only what passed, and hand it over so your team can keep improving it.'],
   ];
   return `
 <section class="phero"><div class="wrap">
 ${lab('', ko ? '서비스' : 'Services')}
 <h1>${ko ? '무엇을 할지 정하고,<br>끝까지 만들어 냅니다.' : 'We decide what to do,<br>and see it through.'}</h1>
-<p class="lead">${ko ? '세 가지 일은 따로도, 이어서도 맡기실 수 있습니다. 어느 쪽이든 단계마다 손에 남는 결과물이 있습니다.' : 'Take one practice or all three in sequence. Either way, every stage leaves you with something concrete.'}</p>
+<p class="lead">${ko ? '세 가지 일은 따로도, 이어서도 맡기실 수 있습니다. 어느 쪽이든 단계마다 손에 남는 결과물이 있습니다.' : 'Choose one service or combine all three. Every stage ends with a concrete deliverable.'}</p>
 </div></section>
 ${PRACTICE[lang].map(([n, en, h, p, li], i) => `<section class="sec${i === 1 ? ' soft' : ''}" id="${en.toLowerCase().replace(/\s+/g, '-')}"><div class="wrap svc">
 <div class="svc-h"><p class="mono n">${n} — ${en}</p><h2>${h}</h2><p class="lead">${p}</p></div>
@@ -304,7 +304,6 @@ ${PRACTICE[lang].map(([n, en, h, p, li], i) => `<section class="sec${i === 1 ? '
 <section class="sec ink"><div class="wrap">
 <div class="sec-head">${lab('', ko ? '진행 방식' : 'How engagements run')}<h2>${ko ? '네 단계, 단계마다 결정.' : 'Four stages, a decision at each.'}</h2><p class="lead">${ko ? '기간과 비용은 진단 뒤 범위를 함께 보고 정합니다.' : 'Timeline and fees are set together after diagnosis, once the scope is clear.'}</p></div>
 <ol class="steps">${STEPS.map(([h, p], i) => `<li><span class="mono">0${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
-<p class="mono soon">${ko ? '고객 사례 · 공개 예정' : 'Client cases · Coming soon'}</p>
 </div></section>`;
 };
 
@@ -315,19 +314,19 @@ C.research = lang => {
   return `
 <section class="phero"><div class="wrap">
 ${lab('', ko ? '연구' : 'Research')}
-<h1>${ko ? '현장에 쓰일 AI를<br>연구합니다.' : 'Research for AI<br>that has to work.'}</h1>
-<p class="lead">${ko ? 'FI Labs의 연구는 한 가지 물음에서 출발합니다. 이 모델을 현장에서 믿고 써도 되는가. 연구에서 세운 기준은 그대로 고객의 과제에 씁니다.' : 'Our research starts from one question: can this model be trusted in the field? The standards we set there are the ones we apply to client work.'}</p>
+<h1>${ko ? '현장에 쓰일 AI를 <br>연구합니다.' : 'Evaluating AI <br>for real-world use.'}</h1>
+<p class="lead">${ko ? 'FI Labs의 연구는 한 가지 물음에서 출발합니다. 이 모델을 현장에서 믿고 써도 되는가. 연구의 검증 기준은 기업의 과제에도 똑같이 적용합니다.' : 'Our research starts from one question: can this model be trusted in the field? We apply the same standards to company projects.'}</p>
 </div></section>
-<figure class="band-fig"><img src="${'../'.repeat(d)}assets/img/detail.webp" alt="" width="2000" height="900" loading="lazy"></figure>
 <section class="sec"><div class="wrap two">
-<div class="sec-head">${lab('01', ko ? '공개 연구' : 'Published work')}<h2>${ko ? '연구 기록' : 'Research record'}</h2></div>
+<div class="sec-head">${lab('01', ko ? '연구 기록' : 'Research projects')}<h2>${ko ? '진행한 연구' : 'Current work'}</h2></div>
 <ul class="pubs"><li>
-<p class="mono meta">2026 · ${ko ? '연세 AI Showcase 출품 · 학술지 투고 원고 (게재 미확정)' : 'Yonsei AI Showcase · journal manuscript (not yet accepted)'}</p>
+<p class="mono meta">2026 · ${ko ? '연세 AI Showcase 출품 · 학술지 투고 원고 (게재 미확정)' : 'Yonsei AI Showcase entry · Manuscript submitted to a journal (publication not confirmed)'}</p>
 <h3>${ko ? 'PoP-AI Lab — 적은 데이터로 물리 시스템의 방정식 찾기' : 'PoP-AI Lab — identifying the equations of physical systems from limited data'}</h3>
-<p>${ko ? '답만 내는 블랙박스 대신, 사람이 근거를 직접 확인할 수 있는 식을 찾는 설명 가능한 AI 연구입니다. 데이터가 부족할 때 모델이 어디서 무너지는지를 미리 알아볼 수 있는지 살폈습니다.' : 'Explainable AI that returns equations people can check, instead of black-box answers. The work examines whether a model’s failure under scarce data can be anticipated in advance.'}</p>
+<p>${ko ? '답만 내는 블랙박스 대신, 사람이 근거를 직접 확인할 수 있는 식을 찾는 설명 가능한 AI 연구입니다. 데이터가 부족할 때 모델이 어디서 무너지는지를 미리 알아볼 수 있는지 살폈습니다.' : 'Explainable AI that returns equations people can check, instead of black-box answers. The work examines whether a model’s failure under scarce data can be anticipated.'}</p>
 <p class="mono tags"><span>${ko ? '설명 가능한 AI' : 'Explainable AI'}</span><span>${ko ? '적은 데이터' : 'Scarce data'}</span></p>
 </li></ul>
 </div></section>
+<figure class="band-fig"><img src="${'../'.repeat(d)}assets/img/detail.webp" alt="" width="2000" height="900" loading="lazy"></figure>
 <section class="sec soft"><div class="wrap two">
 <div class="sec-head">${lab('02', ko ? '연구 분야' : 'Areas')}<h2>${ko ? '네 가지 연구 분야' : 'Four research areas'}</h2></div>
 <ol class="areas">${AREAS[lang].map(([h, p], i) => `<li><span class="mono">R${i + 1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol>
@@ -348,12 +347,12 @@ ${lab('', 'Future Intelligence Lab')}
 <p class="lead">${ko ? 'FI Labs는 AI 도입 전략과 소프트웨어 구현을 함께 다루는 기술 연구소입니다. 2026년 서울에서 문을 열었습니다.' : 'FI Labs is a technology lab working across AI adoption strategy and software delivery. Founded in Seoul in 2026.'}</p>
 </div></section>
 <section class="sec ink"><div class="wrap">
-<div class="statement">${lab('01', ko ? '일하는 원칙' : 'Principles')}<h2>${ko ? '근거, 시험, 그리고 돌아가는 결과.' : 'Evidence, tests, and results that run.'}</h2></div>
+<div class="statement">${lab('01', ko ? '일하는 원칙' : 'Principles')}<h2>${ko ? '근거, 시험, 그리고 돌아가는 결과.' : 'Evidence, tests and working software.'}</h2></div>
 <ol class="prin">${PRINCIPLES[lang].map(([h, p], i) => `<li><span class="mono">0${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
 </div></section>
 <section class="sec"><div class="wrap two">
-<div class="sec-head">${lab('02', ko ? '연구소장' : 'Lab Director')}<h2>${SITE.director[lang]}<span class="sub">${ko ? 'Jaehyun Lee · Lab Director' : '이재현 · 연구소장'}</span></h2></div>
-<div><p class="lead">${ko ? 'AI가 무엇을 근거로 답하는지 검증하는 연구를 해 왔습니다. 연구 현장의 검증 기준을 경영의 언어로 옮겨, 기업이 AI를 들이고 쓰는 방식을 설계하고 필요한 소프트웨어를 만듭니다.' : 'His research is on verifying what AI bases its answers on. He translates that standard into the language of management to design how companies adopt and use AI, and builds the software they need.'}</p>
+<div class="sec-head">${lab('02', ko ? '연구소장' : 'Lab Director')}<h2>${SITE.director[lang]}<span class="sub">${ko ? 'Jaehyun Lee · Lab Director' : '이재현'}</span></h2></div>
+<div><p class="lead">${ko ? 'FI Labs의 연구와 프로젝트를 이끕니다.' : 'Leads research and projects at FI Labs.'}</p>
 <ul class="creds">${SITE.creds[lang].map(c => `<li>${c}</li>`).join('')}</ul></div>
 </div></section>
 <section class="sec soft"><div class="wrap two">
@@ -379,14 +378,14 @@ ${lab('', ko ? '인사이트' : 'Insights')}
 <section class="sec"><article class="wrap prose">
 <p class="mono meta">2026.12 · ${ko ? '노트 · 이재현' : 'Note · Jaehyun Lee'}</p>
 <h2>${ko ? '데이터가 적을 때, 이 모델을 믿어도 될까' : 'When data is scarce, how far can you trust a model?'}</h2>
-<p class="lead">${ko ? '기업의 AI 과제는 대개 데이터가 넉넉하지 않은 곳에서 시작합니다. 그럴 때 무엇을 먼저 확인해야 하는지 정리했습니다.' : 'Most corporate AI projects begin where data is thin. Here is what to check first when that is the case.'}</p>
+<p class="lead">${ko ? '기업의 AI 과제는 데이터가 넉넉하지 않은 곳에서 시작하는 경우가 많습니다. 그럴 때 무엇을 먼저 확인해야 하는지 정리했습니다.' : 'Many corporate AI projects begin where data is thin. Here is what to check first when that is the case.'}</p>
 <p>${ko ? '시범 운영 몇 주치 기록, 담당자 몇 명의 판단, 한 시즌의 결과. 기업의 AI 과제가 처음 손에 쥐는 데이터는 대개 이 정도입니다. 이때 모델이 그럴듯한 답을 낸다고 바로 믿으면, 나중에 왜 틀렸는지 설명할 수 없게 됩니다.' : 'A few weeks of pilot logs, the judgment of a handful of people, one season’s results: that is usually all the data a corporate AI project starts with. Trusting a model just because its answer looks plausible leaves you unable to explain later why it went wrong.'}</p>
-<p>${ko ? '연구에서 여러 시스템을 비교하며 분명해진 것은, 데이터가 부족할 때 모델이 어떤 식으로 무너질지는 미리 살펴볼 수 있다는 점, 그리고 모든 경우에 통하는 데이터 보강법은 없다는 점이었습니다. 같은 방법이 어떤 시스템에서는 잘 맞고, 다른 시스템에서는 거의 도움이 되지 않았습니다.' : 'Comparing several systems in our research made two things clear: how a model will fail under scarce data can be examined in advance, and no single way of adding data works everywhere. The same method suited one system and barely helped another.'}</p>
-<h3>${ko ? '기업 과제에 옮기면' : 'Applied to company projects'}</h3>
+<p>${ko ? '저희 연구에서 여러 시스템을 비교해 본 바로는, 데이터가 부족할 때 모델이 어떤 식으로 무너질지는 미리 살펴볼 수 있다는 점, 그리고 모든 경우에 통하는 데이터 보강법은 없다는 점이었습니다. 같은 방법이 어떤 시스템에서는 잘 맞고, 다른 시스템에서는 거의 도움이 되지 않았습니다.' : 'In our research comparing several systems, two things stood out: how a model will fail under scarce data can be examined in advance, and no single way of adding data works everywhere. The same method suited one system and barely helped another.'}</p>
+<h3>${ko ? '기업 과제에 옮기면' : 'Before you build a prototype'}</h3>
 <ul>
-<li>${ko ? '시제품 전에 실패 조건을 적습니다. 무엇이 나오면 멈출지를 먼저 정합니다.' : 'Write failure conditions before the prototype: decide first what result would stop the work.'}</li>
-<li>${ko ? '정확도 숫자 하나보다, 답의 근거를 확인할 수 있는 구조를 고릅니다.' : 'Prefer structures whose answers can be traced to evidence over a single accuracy number.'}</li>
-<li>${ko ? '데이터를 더 모으기 전에, 어떤 데이터가 판단을 바꾸는지부터 봅니다.' : 'Before collecting more data, check which data would actually change the decision.'}</li>
+<li>${ko ? '시제품 전에 실패 조건을 적습니다. 무엇이 나오면 멈출지를 먼저 정합니다.' : 'Decide which test results would make you stop.'}</li>
+<li>${ko ? '정확도 숫자 하나보다, 답의 근거를 확인할 수 있는 구조를 고릅니다.' : 'Look at the evidence behind the model’s answers, not just a single accuracy number.'}</li>
+<li>${ko ? '데이터를 더 모으기 전에, 어떤 데이터가 판단을 바꾸는지부터 봅니다.' : 'Before collecting more data, check which data would actually change your decision.'}</li>
 </ul>
 <p class="end"><a class="more" href="${href(lang, 'contact', d)}">${ko ? '이 주제로 이야기하기' : 'Talk to us about this'}${ARROW}</a></p>
 </article></section>`;
@@ -400,8 +399,8 @@ C.contact = lang => {
   return `
 <section class="phero tall"><div class="wrap two">
 <div>${lab('', ko ? '문의' : 'Contact')}
-<h1>${ko ? '바꾸고 싶은 업무를<br>알려 주세요.' : 'Tell us the work<br>you want to change.'}</h1>
-<p class="lead">${ko ? '문의는 이메일로 받습니다. 아래 네 가지를 함께 적어 주시면 더 빠르게 검토해 회신드립니다.' : 'We take inquiries by email. Covering these four points speeds up our reply.'}</p>
+<h1>${ko ? '바꾸고 싶은 업무를 <br>알려 주세요.' : 'Start with <br>one workflow.'}</h1>
+<p class="lead">${ko ? '문의는 이메일로 받습니다. 바꾸고 싶은 업무 하나면 충분하고, 아래 내용이 정해져 있다면 함께 적어 주세요.' : 'Email us about one workflow. If you already know any of the points below, feel free to include them.'}</p>
 ${mailBtns(lang)}</div>
 <ol class="ask">${A.map(([b, s], i) => `<li><span class="mono">0${i + 1}</span><b>${b}</b><span>${s}</span></li>`).join('')}</ol>
 </div></section>`;
@@ -448,8 +447,8 @@ a{color:#fff;margin-right:18px}
 <body><main>
 <p class="m">404 — FI LABS</p>
 <h1>페이지를 찾을 수 없습니다.</h1>
-<p>주소가 바뀌었거나 없는 페이지입니다. / This page does not exist.</p>
-<a href="/">홈으로</a><a href="/en/">English</a>
+<p>주소가 바뀌었거나 없는 페이지입니다. <span lang="en">This page does not exist.</span></p>
+<a href="/">홈으로</a><a href="/en/" lang="en">English</a>
 </main></body>
 </html>
 `);
