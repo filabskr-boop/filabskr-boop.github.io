@@ -22,8 +22,8 @@ const SITE = {
   year: 2026,
   director: { ko: '이재현', en: 'Jaehyun Lee' },
   creds: {
-    ko: ['공학박사', '연세대학교 인공지능대학원', 'KAIST Professional MBA'],
-    en: ['Ph.D. in Engineering', 'Graduate School of Artificial Intelligence, Yonsei University', 'KAIST Professional MBA'],
+    ko: ['공학박사', '연세대학교 인공지능대학원 겸임교수', 'KAIST Professional MBA'],
+    en: ['Ph.D. in Engineering', 'Adjunct Professor, Graduate School of Artificial Intelligence, Yonsei University', 'KAIST Professional MBA'],
   },
 };
 
