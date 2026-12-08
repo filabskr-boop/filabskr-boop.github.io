@@ -44,7 +44,7 @@ const T = {
       contact: 'FI Labs 프로젝트 문의: filabs.kr@gmail.com',
     },
     locale: 'ko_KR', og: 'og.jpg',
-    app: '앱: 한줄꾹', place: '서울',
+    place: '서울',
   },
   en: {
     other: 'ko', otherLabel: 'KO', menu: 'Menu', close: 'Close',
@@ -60,7 +60,7 @@ const T = {
       contact: 'Start a project with FI Labs: filabs.kr@gmail.com',
     },
     locale: 'en_US', og: 'og-en.jpg',
-    app: 'App: Hanjulkkuk', place: 'Seoul',
+    place: 'Seoul',
   },
 };
 
@@ -147,7 +147,7 @@ ${body}
 <footer class="ft"><div class="wrap">
 <div class="ft-top">
 <div class="ft-brand"><a class="brand" href="${href(lang, '', depth)}">${LOGO}<span>FI Labs</span></a><p>Future Intelligence Lab</p></div>
-<nav class="ft-nav" aria-label="${lang === 'ko' ? '바닥 메뉴' : 'Footer'}">${links}<a href="${up}hanjulkkuk/index.html">${t.app}</a><a href="${other}" hreflang="${t.other}" lang="${t.other}">${t.otherLabel === 'EN' ? 'English' : '한국어'}</a></nav>
+<nav class="ft-nav" aria-label="${lang === 'ko' ? '바닥 메뉴' : 'Footer'}">${links}<a href="${other}" hreflang="${t.other}" lang="${t.other}">${t.otherLabel === 'EN' ? 'English' : '한국어'}</a></nav>
 <div class="ft-mail"><span class="mono">${lang === 'ko' ? '문의' : 'Contact'}</span><a href="mailto:${SITE.email}">${SITE.email}</a></div>
 </div>
 <div class="ft-bot"><span>© ${SITE.year} ${SITE.name[lang]}</span><span class="mono">${t.place} · Est. 2026</span></div>
