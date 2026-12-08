@@ -12,7 +12,7 @@ const OUT = outIdx > 0 ? process.argv[outIdx + 1] : ROOT;
 const PREVIEW = outIdx > 0;
 // 도메인을 사면 여기에 적습니다 (예: 'https://filabs.kr'). 또는 node build.mjs --site https://...
 // 비어 있으면 canonical · og:url · sitemap.xml 을 쓰지 않습니다.
-const DOMAIN = '';
+const DOMAIN = 'https://filabs.kr';
 const siteIdx = process.argv.indexOf('--site');
 const BASE = (siteIdx > 0 ? process.argv[siteIdx + 1] : DOMAIN).replace(/\/$/, '');
 
