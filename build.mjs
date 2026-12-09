@@ -253,8 +253,7 @@ C.home = lang => {
 
 <section class="sec" aria-labelledby="s-lead"><div class="wrap two">
 <div class="sec-head">${lab('05', ko ? '연구소장' : 'Lab Director')}<h2 id="s-lead">${SITE.director[lang]}<span class="sub">${ko ? 'Jaehyun Lee' : '이재현'}</span></h2></div>
-<div><p class="lead">${ko ? 'FI Labs의 연구와 프로젝트를 이끕니다.' : 'Leads research and projects at FI Labs.'}</p>
-<ul class="creds">${SITE.creds[lang].map(c => `<li>${c}</li>`).join('')}</ul></div>
+<div><p class="lead">${ko ? 'FI Labs의 연구와 프로젝트를 이끕니다.' : 'Leads research and projects at FI Labs.'}</p></div>
 </div></section>
 
 <section class="sec ink close" aria-labelledby="s-ct"><div class="wrap">
@@ -352,8 +351,7 @@ ${lab('', 'Future Intelligence Lab')}
 </div></section>
 <section class="sec"><div class="wrap two">
 <div class="sec-head">${lab('02', ko ? '연구소장' : 'Lab Director')}<h2>${SITE.director[lang]}<span class="sub">${ko ? 'Jaehyun Lee · Lab Director' : '이재현'}</span></h2></div>
-<div><p class="lead">${ko ? 'FI Labs의 연구와 프로젝트를 이끕니다.' : 'Leads research and projects at FI Labs.'}</p>
-<ul class="creds">${SITE.creds[lang].map(c => `<li>${c}</li>`).join('')}</ul></div>
+<div><p class="lead">${ko ? 'FI Labs의 연구와 프로젝트를 이끕니다.' : 'Leads research and projects at FI Labs.'}</p></div>
 </div></section>
 <section class="sec soft"><div class="wrap two">
 <div class="sec-head">${lab('03', ko ? '회사 정보' : 'Company')}<h2>${ko ? '회사 정보' : 'Company'}</h2></div>
