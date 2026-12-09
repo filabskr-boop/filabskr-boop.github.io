@@ -52,6 +52,16 @@ ${orbits}
 <text x="384" y="322" class="note">${ko ? '할 수 있는 식' : 'can be checked'}</text>
 </svg><figcaption><span class="mono">PoP-AI Lab · ${ko ? '2026 연구' : '2026 research'}</span>${ko ? '오른쪽 식은 진자의 잠재 궤적에 SINDy를 적용해 구한 운동 방정식입니다. 왼쪽 선과 점은 이상적 진자 모델로 계산한 설명용 예시입니다.' : 'The equations on the right were identified with SINDy from the pendulum’s latent trajectories. The curves and dots on the left are an illustration computed from an idealized pendulum model.'}</figcaption></figure>`;
 }
+function directorFigs(lang, d) {
+  const ko = lang === 'ko', up = '../'.repeat(d);
+  const F = [
+    ['lab-pendulum', 948, ko ? '진자 실험 장치와 위상 공간. 진자 시뮬레이터로 만든 궤적 200개 (회전 · 큰 진동 · 작은 진동)에서 지배 방정식을 되찾을 수 있는지 시험했습니다.' : 'Pendulum rig and phase space. 200 simulated trajectories (rotation, large and small oscillation) were used to test whether the governing equation can be recovered.',
+      ko ? '진자 실험 장치와 위상 공간 궤적 그림' : 'Pendulum rig and phase-space trajectories'],
+    ['lab-energy', 792, ko ? '해밀토니안 제약 오토인코더. 잠재 공간에서 찾은 식의 에너지 면 H(q, p′) 위에 시험 궤적 40개가 놓입니다.' : 'Hamiltonian-constrained autoencoder. Forty test trajectories lie on the energy surface H(q, p′) of the identified equation in latent space.',
+      ko ? '해밀토니안 신경망 식과 잠재 공간 에너지 면 그림' : 'Hamiltonian network equations and the latent energy surface'],
+  ];
+  return `<div class="wrap dir-figs">${F.map(([n, h, cap, alt]) => `<figure><img src="${up}assets/img/${n}-2000.webp" srcset="${up}assets/img/${n}-1000.webp 1000w, ${up}assets/img/${n}-2000.webp 2000w" sizes="(max-width: 1240px) 100vw, 1180px" width="2000" height="${h}" alt="${alt}" loading="lazy" decoding="async"><figcaption><span class="mono">PoP-AI Lab · 2026</span>${cap}</figcaption></figure>`).join('')}</div>`;
+}
 function directorBody(lang) {
   const ko = lang === 'ko';
   return `<div class="dir">
@@ -59,15 +69,14 @@ function directorBody(lang) {
     ? 'FI Labs의 연구와 프로젝트를 이끕니다. 모델이 낸 답의 근거를 어떻게 설명하고, 데이터가 적을 때 모델을 어떻게 검증할지 연구합니다.'
     : 'Leads research and projects at FI Labs, studying how a model’s answers can be explained and how a model can be validated when data is limited.'}</p>
 <p class="dir-sub">${ko ? '기업 프로젝트에서는 업무마다 맞는 검증 기준을 먼저 정합니다.' : 'In company projects, FI Labs sets validation criteria for each workflow first.'}</p>
-<p class="mono tags">${(ko ? ['설명 가능한 AI', '시스템 식별', '제한된 데이터에서의 모델 검증', 'AI 도입 전략'] : ['Explainable AI', 'System identification', 'Model validation with limited data', 'AI adoption strategy']).map(t => `<span>${t}</span>`).join('')}</p>
-${directorFig(lang)}`;
+<p class="mono tags">${(ko ? ['설명 가능한 AI', '시스템 식별', '제한된 데이터에서의 모델 검증', 'AI 도입 전략'] : ['Explainable AI', 'System identification', 'Model validation with limited data', 'AI adoption strategy']).map(t => `<span>${t}</span>`).join('')}</p>`;
 }
 
 const SITE = {
   email: 'filabs.kr@gmail.com',
   name: { ko: 'FILABS (에프아이랩스)', en: 'FILABS' },
   year: 2026,
-  director: { ko: '이재현', en: 'Jaehyun Lee' },
+  director: { ko: '이재현', en: 'Jaehyun Lee, Ph.D.' },
   creds: {
     ko: ['공학박사', '연세대학교 인공지능대학원 겸임교수', 'KAIST Professional MBA'],
     en: ['Ph.D. in Engineering', 'Adjunct Professor, Graduate School of Artificial Intelligence, Yonsei University', 'KAIST Professional MBA'],
@@ -299,10 +308,10 @@ C.home = lang => {
 </div></section>
 
 <section class="sec" aria-labelledby="s-lead"><div class="wrap two">
-<div class="sec-head">${lab('05', ko ? '연구소장' : 'Lab Director')}<h2 id="s-lead">${SITE.director[lang]}<span class="sub">${ko ? 'Jaehyun Lee' : '이재현'}</span></h2></div>
+<div class="sec-head">${lab('05', ko ? '연구소장' : 'Lab Director')}<h2 id="s-lead">${SITE.director[lang]}<span class="sub">${ko ? '공학박사 · Jaehyun Lee, Ph.D.' : '이재현 · 공학박사'}</span></h2></div>
 ${directorBody(lang)}
 </div>
-</div></section>
+</div>${directorFigs(lang, d)}</section>
 
 <section class="sec ink close" aria-labelledby="s-ct"><div class="wrap">
 ${lab('06', ko ? '문의' : 'Contact')}
@@ -398,10 +407,10 @@ ${lab('', 'Future Intelligence Lab')}
 <ol class="prin">${PRINCIPLES[lang].map(([h, p], i) => `<li><span class="mono">0${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
 </div></section>
 <section class="sec"><div class="wrap two">
-<div class="sec-head">${lab('02', ko ? '연구소장' : 'Lab Director')}<h2>${SITE.director[lang]}<span class="sub">${ko ? 'Jaehyun Lee · Lab Director' : '이재현'}</span></h2></div>
+<div class="sec-head">${lab('02', ko ? '연구소장' : 'Lab Director')}<h2>${SITE.director[lang]}<span class="sub">${ko ? '공학박사 · Jaehyun Lee, Ph.D.' : '이재현 · 공학박사'}</span></h2></div>
 ${directorBody(lang)}
 </div>
-</div></section>
+</div>${directorFigs(lang, depthOf(lang, 'about'))}</section>
 <section class="sec soft"><div class="wrap two">
 <div class="sec-head">${lab('03', ko ? '회사 정보' : 'Company')}<h2>${ko ? '회사 정보' : 'Company'}</h2></div>
 <dl class="facts">
