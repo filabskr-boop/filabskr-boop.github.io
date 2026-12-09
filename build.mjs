@@ -125,7 +125,9 @@ const ARROW = `<svg class="ar" viewBox="0 0 16 16" aria-hidden="true" focusable=
 
 const depthOf = (lang, page) => (lang === 'en' ? 1 : 0) + (page ? 1 : 0);
 function href(lang, page, depth) {
-  return '../'.repeat(depth) + (lang === 'en' ? 'en/' : '') + (page ? page + '/' : '') + 'index.html';
+  // 게시판은 폴더 주소 (services/)로 걸어 Cloudflare의 index.html → 폴더 주소 308 넘김 한 번을 없앰 · 미리보기 (file://)만 index.html
+  const p = '../'.repeat(depth) + (lang === 'en' ? 'en/' : '') + (page ? page + '/' : '');
+  return PREVIEW ? p + 'index.html' : (p || './');
 }
 
 const absUrl = (lang, page) => BASE + '/' + (lang === 'en' ? 'en/' : '') + (page ? page + '/' : '');
