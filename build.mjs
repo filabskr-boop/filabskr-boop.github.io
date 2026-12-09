@@ -16,6 +16,53 @@ const DOMAIN = 'https://filabs.kr';
 const siteIdx = process.argv.indexOf('--site');
 const BASE = (siteIdx > 0 ? process.argv[siteIdx + 1] : DOMAIN).replace(/\/$/, '');
 
+// 연구소장 구역: 하는 일 · 관심 분야 · PoP-AI Lab 결과 도식 (약력은 캡틴 12-09 결정으로 싣지 않음)
+// 도식 숫자 = 연세 AI Showcase 2026 출품 영상의 진자 결과 (dq/dτ = 1.002 p′, dp′/dτ = −1.000 sin q) 그대로
+function pendulumOrbit(E, n = 220) {
+  // p²/2 − cos q = E 인 닫힌 궤도를 RK4로 한 바퀴 적분
+  let q = 0, p = Math.sqrt(2 * (E + 1)); const pts = [[q, p]];
+  const f = (q, p) => [p, -Math.sin(q)];
+  const T = 4 * Math.PI, h = T / n;
+  for (let i = 0; i < n; i++) {
+    const [a1, b1] = f(q, p), [a2, b2] = f(q + h / 2 * a1, p + h / 2 * b1);
+    const [a3, b3] = f(q + h / 2 * a2, p + h / 2 * b2), [a4, b4] = f(q + h * a3, p + h * b3);
+    q += h / 6 * (a1 + 2 * a2 + 2 * a3 + a4); p += h / 6 * (b1 + 2 * b2 + 2 * b3 + b4); pts.push([q, p]);
+  }
+  return pts;
+}
+function directorFig(lang) {
+  const ko = lang === 'ko';
+  const X = q => 30 + (q + Math.PI) / (2 * Math.PI) * 290, Y = p => 190 - p * 62;
+  const orbits = [-0.85, -0.55, -0.15, 0.35, 0.8].map((E, k) => {
+    const pts = pendulumOrbit(E);
+    const d = pts.map(([q, p], i) => `${i ? 'L' : 'M'}${X(q).toFixed(1)} ${Y(p).toFixed(1)}`).join('');
+    const dots = pts.filter((_, i) => i % 22 === k % 4).map(([q, p]) => `<circle cx="${X(q).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="2.6"/>`).join('');
+    return `<path d="${d}" class="o${k === 4 ? ' hi' : ''}"/><g class="pt">${dots}</g>`;
+  }).join('');
+  return `<figure class="dir-fig"><svg viewBox="0 0 640 380" role="img" aria-label="${ko ? '왼쪽은 이상적 진자 모델의 위상도, 오른쪽은 PoP-AI Lab에서 식별한 운동 방정식' : 'Left, an idealized pendulum phase portrait. Right, the equations of motion identified in PoP-AI Lab'}">
+<text x="30" y="44" class="cap">${ko ? '위상도 (q, p′)' : 'PHASE PORTRAIT (q, p′)'}</text>
+<line x1="30" y1="190" x2="320" y2="190" class="ax"/><line x1="175" y1="60" x2="175" y2="320" class="ax"/>
+${orbits}
+<text x="316" y="210" class="axl">q</text><text x="183" y="70" class="axl">p′</text>
+<line x1="356" y1="60" x2="356" y2="320" class="sep"/>
+<text x="384" y="44" class="cap">${ko ? '찾아낸 식' : 'IDENTIFIED'}</text>
+<text x="384" y="150" class="eq">dq/dτ = <tspan class="c">1.002</tspan> p′</text>
+<text x="384" y="214" class="eq">dp′/dτ = <tspan class="c">−1.000</tspan> sin q</text>
+<text x="384" y="300" class="note">${ko ? '항과 계수를 하나씩 확인' : 'Every term and coefficient'}</text>
+<text x="384" y="322" class="note">${ko ? '할 수 있는 식' : 'can be checked'}</text>
+</svg><figcaption><span class="mono">PoP-AI Lab · ${ko ? '연세 AI Showcase 2026 출품작' : 'Yonsei AI Showcase 2026 entry'}</span>${ko ? '오른쪽 식은 진자의 잠재 궤적에 SINDy를 적용해 구한 운동 방정식입니다. 왼쪽 선과 점은 이상적 진자 모델로 계산한 설명용 예시입니다.' : 'The equations on the right were identified with SINDy from the pendulum’s latent trajectories. The curves and dots on the left are an illustration computed from an idealized pendulum model.'}</figcaption></figure>`;
+}
+function directorBody(lang) {
+  const ko = lang === 'ko';
+  return `<div class="dir">
+<p class="lead">${ko
+    ? 'FI Labs의 연구와 프로젝트를 이끕니다. 모델이 낸 답의 근거를 어떻게 설명하고, 데이터가 적을 때 모델을 어떻게 검증할지 연구합니다.'
+    : 'Leads research and projects at FI Labs, studying how a model’s answers can be explained and how a model can be validated when data is limited.'}</p>
+<p class="dir-sub">${ko ? '기업 프로젝트에서는 업무마다 맞는 검증 기준을 먼저 정합니다.' : 'In company projects, FI Labs sets validation criteria for each workflow first.'}</p>
+<p class="mono tags">${(ko ? ['설명 가능한 AI', '시스템 식별', '제한된 데이터에서의 모델 검증', 'AI 도입 전략'] : ['Explainable AI', 'System identification', 'Model validation with limited data', 'AI adoption strategy']).map(t => `<span>${t}</span>`).join('')}</p>
+${directorFig(lang)}`;
+}
+
 const SITE = {
   email: 'filabs.kr@gmail.com',
   name: { ko: 'FILABS (에프아이랩스)', en: 'FILABS' },
@@ -253,7 +300,8 @@ C.home = lang => {
 
 <section class="sec" aria-labelledby="s-lead"><div class="wrap two">
 <div class="sec-head">${lab('05', ko ? '연구소장' : 'Lab Director')}<h2 id="s-lead">${SITE.director[lang]}<span class="sub">${ko ? 'Jaehyun Lee' : '이재현'}</span></h2></div>
-<div><p class="lead">${ko ? 'FI Labs의 연구와 프로젝트를 이끕니다.' : 'Leads research and projects at FI Labs.'}</p></div>
+${directorBody(lang)}
+</div>
 </div></section>
 
 <section class="sec ink close" aria-labelledby="s-ct"><div class="wrap">
@@ -351,7 +399,8 @@ ${lab('', 'Future Intelligence Lab')}
 </div></section>
 <section class="sec"><div class="wrap two">
 <div class="sec-head">${lab('02', ko ? '연구소장' : 'Lab Director')}<h2>${SITE.director[lang]}<span class="sub">${ko ? 'Jaehyun Lee · Lab Director' : '이재현'}</span></h2></div>
-<div><p class="lead">${ko ? 'FI Labs의 연구와 프로젝트를 이끕니다.' : 'Leads research and projects at FI Labs.'}</p></div>
+${directorBody(lang)}
+</div>
 </div></section>
 <section class="sec soft"><div class="wrap two">
 <div class="sec-head">${lab('03', ko ? '회사 정보' : 'Company')}<h2>${ko ? '회사 정보' : 'Company'}</h2></div>
