@@ -17,7 +17,7 @@ const siteIdx = process.argv.indexOf('--site');
 const BASE = (siteIdx > 0 ? process.argv[siteIdx + 1] : DOMAIN).replace(/\/$/, '');
 
 // 연구소장 구역: 하는 일 · 관심 분야 · PoP-AI Lab 결과 도식 (약력은 캡틴 12-09 결정으로 싣지 않음)
-// 도식 숫자 = 연세 AI Showcase 2026 출품 영상의 진자 결과 (dq/dτ = 1.002 p′, dp′/dτ = −1.000 sin q) 그대로
+// 도식 숫자 = PoP-AI Lab 출품 영상 (사이트에는 출품처 표기 안 함 · 캡틴 12-09)의 진자 결과 (dq/dτ = 1.002 p′, dp′/dτ = −1.000 sin q) 그대로
 function pendulumOrbit(E, n = 220) {
   // p²/2 − cos q = E 인 닫힌 궤도를 RK4로 한 바퀴 적분
   let q = 0, p = Math.sqrt(2 * (E + 1)); const pts = [[q, p]];
@@ -50,7 +50,7 @@ ${orbits}
 <text x="384" y="214" class="eq">dp′/dτ = <tspan class="c">−1.000</tspan> sin q</text>
 <text x="384" y="300" class="note">${ko ? '항과 계수를 하나씩 확인' : 'Every term and coefficient'}</text>
 <text x="384" y="322" class="note">${ko ? '할 수 있는 식' : 'can be checked'}</text>
-</svg><figcaption><span class="mono">PoP-AI Lab · ${ko ? '연세 AI Showcase 2026 출품작' : 'Yonsei AI Showcase 2026 entry'}</span>${ko ? '오른쪽 식은 진자의 잠재 궤적에 SINDy를 적용해 구한 운동 방정식입니다. 왼쪽 선과 점은 이상적 진자 모델로 계산한 설명용 예시입니다.' : 'The equations on the right were identified with SINDy from the pendulum’s latent trajectories. The curves and dots on the left are an illustration computed from an idealized pendulum model.'}</figcaption></figure>`;
+</svg><figcaption><span class="mono">PoP-AI Lab · ${ko ? '2026 연구' : '2026 research'}</span>${ko ? '오른쪽 식은 진자의 잠재 궤적에 SINDy를 적용해 구한 운동 방정식입니다. 왼쪽 선과 점은 이상적 진자 모델로 계산한 설명용 예시입니다.' : 'The equations on the right were identified with SINDy from the pendulum’s latent trajectories. The curves and dots on the left are an illustration computed from an idealized pendulum model.'}</figcaption></figure>`;
 }
 function directorBody(lang) {
   const ko = lang === 'ko';
@@ -367,7 +367,7 @@ ${lab('', ko ? '연구' : 'Research')}
 <section class="sec"><div class="wrap two">
 <div class="sec-head">${lab('01', ko ? '연구 기록' : 'Research projects')}<h2>${ko ? '진행한 연구' : 'Current work'}</h2></div>
 <ul class="pubs"><li>
-<p class="mono meta">2026 · ${ko ? '연세 AI Showcase 출품 · 학술지 투고 원고 (게재 미확정)' : 'Yonsei AI Showcase entry · Manuscript submitted to a journal (publication not confirmed)'}</p>
+<p class="mono meta">2026 · ${ko ? '학술지 투고 원고 (게재 미확정)' : 'Manuscript submitted to a journal (publication not confirmed)'}</p>
 <h3>${ko ? 'PoP-AI Lab — 적은 데이터로 물리 시스템의 방정식 찾기' : 'PoP-AI Lab — identifying the equations of physical systems from limited data'}</h3>
 <p>${ko ? '답만 내는 블랙박스 대신, 사람이 근거를 직접 확인할 수 있는 식을 찾는 설명 가능한 AI 연구입니다. 데이터가 부족할 때 모델이 어디서 무너지는지를 미리 알아볼 수 있는지 살폈습니다.' : 'Explainable AI that returns equations people can check, instead of black-box answers. The work examines whether a model’s failure under scarce data can be anticipated.'}</p>
 <p class="mono tags"><span>${ko ? '설명 가능한 AI' : 'Explainable AI'}</span><span>${ko ? '적은 데이터' : 'Scarce data'}</span></p>
